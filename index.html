@@ -1,0 +1,4062 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="核醫八樓指引" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>核醫八樓病房簡易工作指引</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --teal: #0f766e;
+      --teal-hover: #115e59;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --teal-text: #0f766e;
+      --danger-bg: #fff1f2;
+      --danger-border: #fecdd3;
+      --danger-text: #be123c;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #b45309;
+      --ok-bg: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --ok-text: #047857;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --indigo-text: #4338ca;
+      --hl-r-bg: #ffe4e6;
+      --hl-r-text: #9f1239;
+      --hl-b-bg: #e0f2fe;
+      --hl-b-text: #075985;
+      --hl-y-bg: #fef3c7;
+      --hl-y-text: #78350f;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-soft: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --teal: #14b8a6;
+      --teal-hover: #0d9488;
+      --teal-soft: rgba(19, 78, 74, 0.35);
+      --teal-border: #115e59;
+      --teal-text: #5eead4;
+      --danger-bg: rgba(136, 19, 55, 0.35);
+      --danger-border: #881337;
+      --danger-text: #fda4af;
+      --warn-bg: rgba(120, 53, 15, 0.35);
+      --warn-border: #78350f;
+      --warn-text: #fcd34d;
+      --ok-bg: rgba(6, 78, 59, 0.4);
+      --ok-border: #065f46;
+      --ok-text: #6ee7b7;
+      --indigo-bg: rgba(49, 46, 129, 0.35);
+      --indigo-border: #3730a3;
+      --indigo-text: #a5b4fc;
+      --hl-r-bg: rgba(159, 18, 57, 0.48);
+      --hl-r-text: #fecdd3;
+      --hl-b-bg: rgba(7, 89, 133, 0.52);
+      --hl-b-text: #bae6fd;
+      --hl-y-bg: rgba(146, 64, 14, 0.52);
+      --hl-y-text: #fde68a;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    /* 徹底防止 iOS Safari / Chrome 自動放大長段文字造成字體不一與右側裁切 */
+    html, body, button, div, span, p, li, dt, dd, mark, article, section, header, footer {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    html {
+      font-size: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    }
+    html[data-font-size="large"] { font-size: 18.5px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    /* 統一字體大小的重點色標（不改變字級） */
+    mark.hl-r, mark.hl-b, mark.hl-y {
+      font-size: inherit;
+      line-height: inherit;
+      font-weight: 600;
+      padding: 1px 4px;
+      border-radius: 5px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    mark.hl-r { background: var(--hl-r-bg); color: var(--hl-r-text); }
+    mark.hl-b { background: var(--hl-b-bg); color: var(--hl-b-text); }
+    mark.hl-y { background: var(--hl-y-bg); color: var(--hl-y-text); }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .unit-badge {
+      background: #0f766e;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .app-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .app-sub {
+      margin: 2px 0 0;
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: 0.15s ease;
+    }
+    .icon-btn.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+    .icon-btn.square { width: 34px; padding: 0; }
+
+    /* Main Container */
+    .main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px calc(86px + env(safe-area-inset-bottom));
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 30;
+      background: var(--surface);
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .nav-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: 10px 4px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+    .nav-btn.active { color: var(--teal-text); }
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 44px;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--teal);
+    }
+    .nav-icon-wrap { position: relative; display: inline-flex; }
+    .nav-badge {
+      position: absolute;
+      top: -5px;
+      right: -10px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Search & Chips */
+    .search-wrap { position: relative; }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 38px 12px 38px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.16);
+    }
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text-soft);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+
+    .hot-label {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .hot-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .cat-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 99px;
+      padding: 6px 13px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .cat-chip.active {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #fff;
+    }
+
+    /* Utility spacing */
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .meta-row { font-size: 0.76rem; color: var(--text-soft); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      max-width: 100%;
+    }
+    .proc-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      transition: border-color 0.15s;
+    }
+    .proc-card:hover { border-color: var(--teal); }
+    .proc-card-body {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 8px 13px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pin-btn {
+      flex-shrink: 0;
+      border: none;
+      background: transparent;
+      padding: 10px 6px 10px 10px;
+      color: var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pin-btn.pinned { color: #f59e0b; }
+    .proc-chevron {
+      flex-shrink: 0;
+      padding-right: 12px;
+      color: var(--text-soft);
+      font-size: 1.05rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .pill-muted { background: var(--surface-soft); color: var(--text-muted); }
+    .pill-cat { background: var(--teal-soft); color: var(--teal-text); }
+    .pill-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .pill-warning { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .pill-info { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal-text); }
+
+    .progress-pill {
+      flex-shrink: 0;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal-text);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .proc-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .proc-abbr {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--teal-text);
+    }
+
+    .disclaimer {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 12px;
+      text-align: center;
+      font-size: 0.74rem;
+      line-height: 1.6;
+      color: var(--text-soft);
+    }
+
+    /* Detail View */
+    .detail-topbar {
+      position: sticky;
+      top: 58px;
+      z-index: 20;
+      margin: -14px -16px 10px;
+      padding: 10px 16px;
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 95%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      background: transparent;
+      color: var(--teal-text);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+    .detail-pin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .detail-pin-btn.pinned {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    /* 10 秒快看摘要（小標題加框＋逐行條列） */
+    .summary-card {
+      border: 1px solid var(--teal-border);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .section-kicker {
+      margin: 0 0 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--teal-text);
+    }
+    .summary-block {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-block:first-of-type { padding-top: 2px; }
+    .summary-block:last-of-type { border-bottom: none; padding-bottom: 2px; }
+    .summary-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      border: 1px solid;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .summary-tag.amber { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .summary-tag.indigo { background: var(--indigo-bg); border-color: var(--indigo-border); color: var(--indigo-text); }
+    .summary-tag.rose { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .summary-tag.teal { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal-text); }
+    .summary-tag.slate { background: var(--surface-soft); border-color: var(--border-strong); color: var(--text-muted); }
+
+    .bullet-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .bullet-dot {
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-soft);
+      margin-top: 9px;
+    }
+    .bullet-text {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    /* PEG Switcher */
+    .peg-box {
+      border: 2px solid var(--teal-border);
+      background: var(--teal-soft);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .peg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .peg-tab {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      padding: 8px 6px;
+      text-align: center;
+      color: var(--text-muted);
+      transition: 0.15s;
+    }
+    .peg-tab strong { display: block; font-size: 0.82rem; }
+    .peg-tab span { display: block; font-size: 0.7rem; opacity: 0.85; margin-top: 2px; }
+    .peg-tab.active-initial { background: #0f766e; color: #fff; }
+    .peg-tab.active-replace { background: #d97706; color: #fff; }
+    .peg-panel {
+      margin-top: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .peg-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .peg-day {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .peg-day.initial { background: var(--teal-soft); color: var(--teal-text); }
+    .peg-day.replace { background: var(--warn-bg); color: var(--warn-text); }
+
+    /* Checklist（用 div role="checkbox" 避開 iOS button 字體縮放與溢出 Bug） */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .check-row {
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      transition: 0.12s;
+    }
+    .check-row.carry {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    .check-row.done {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--text-soft);
+      text-decoration: line-through;
+    }
+    .check-row.done mark { opacity: 0.6; }
+    .check-dot {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--text-soft);
+      display: inline-flex;
+    }
+    .check-row.done .check-dot { color: var(--teal); }
+    .check-text {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .clear-next-btn {
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-reset {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* Numbered lists（與 Checklist 完全統一 0.92rem 字級） */
+    .num-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .num-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .num-text {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .num-badge {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .num-badge.teal { background: var(--teal-soft); color: var(--teal-text); }
+    .num-badge.rose { background: var(--danger-bg); color: var(--danger-text); }
+
+    /* Specimen rows */
+    .spec-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .spec-row:first-child { padding-top: 0; }
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-note-box {
+      margin-top: 10px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--text);
+      padding: 10px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (min-width: 520px) {
+      .matrix-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .matrix-cell {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .matrix-cell dt {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      border: 1px solid;
+      font-weight: 800;
+      font-size: 0.7rem;
+      margin-bottom: 5px;
+    }
+    .matrix-cell dd { margin: 0; color: var(--text); display: flex; flex-direction: column; gap: 3px; }
+
+    /* Quiz */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      text-align: center;
+    }
+    .stat-box {
+      border-radius: 12px;
+      padding: 10px 6px;
+      background: var(--surface-soft);
+    }
+    .stat-box.teal { background: var(--teal-soft); color: var(--teal-text); }
+    .stat-box.rose { background: var(--danger-bg); color: var(--danger-text); }
+    .stat-num { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+    .stat-lbl { font-size: 0.72rem; opacity: 0.85; margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-topics { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 520px) {
+      .grid-topics { grid-template-columns: 1fr 1fr; }
+    }
+    .primary-card-btn {
+      border: 2px solid #0f766e;
+      background: #0f766e;
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      box-shadow: var(--shadow);
+    }
+    .secondary-card-btn {
+      border: 1px solid var(--teal-border);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      box-shadow: var(--shadow);
+    }
+    .topic-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .topic-btn:hover { border-color: var(--teal); }
+    .wrong-btn {
+      width: 100%;
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wrong-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      background: var(--surface-soft);
+      border-color: var(--border);
+    }
+
+    .progress-bar {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #0f766e;
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+    .opt-btn {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      cursor: pointer;
+    }
+    .opt-btn.picked {
+      border-color: #0f766e;
+      background: var(--teal-soft);
+      box-shadow: inset 0 0 0 1px #0f766e;
+    }
+    .opt-btn.correct {
+      border-color: #10b981;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .opt-btn.wrong {
+      border-color: #f43f5e;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: #0f766e;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .btn-primary:disabled { background: var(--border-strong); cursor: not-allowed; }
+    .btn-outline {
+      border: 1px solid var(--teal-border);
+      background: var(--surface);
+      color: var(--teal-text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-rose {
+      border: none;
+      background: #e11d48;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .feedback-box {
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .feedback-box.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .feedback-box.bad { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+
+    .purpose-toggle {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div style="min-width:0">
+        <div class="brand-top">
+          <span class="unit-badge">N8</span>
+          <h1 class="app-title">核醫八樓病房簡易工作指引</h1>
+        </div>
+        <p class="app-sub">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          <span>純離線網頁版 · 2025/05 手冊第十章（31 項）</span>
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-font" class="icon-btn" title="切換標準／大字體">標準</button>
+        <button type="button" id="btn-theme" class="icon-btn square" title="切換日間／夜班護眼深色模式" aria-label="切換日夜模式"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="main"></main>
+
+  <nav class="bottom-nav" aria-label="主導覽列">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-tab="lookup">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <span>檢查速查</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="matrix">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+        </span>
+        <span>一表速查</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="quiz">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+          <span id="nav-wrong-badge" class="nav-badge" style="display:none">0</span>
+        </span>
+        <span>自我測驗</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const PROCEDURES = [...([
+  {
+    id: 'abd-echo',
+    number: 1,
+    group: 'common',
+    category: 'imaging',
+    nameZh: '腹部超音波',
+    nameEn: 'Abdominal Ultrasonography',
+    abbr: 'Abd sono / Abd echo',
+    manualPage: 34,
+    searchAliases: ['超音波', 'echo', 'sono', 'free echo', '無單', '32106', '38316'],
+    summary: {
+      npo: ['NPO 6–8 小時'],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: ['不需特別管路'],
+      postBedrest: ['無需平躺', '觀察有無不適並了解檢查結果'],
+      locationExt: ['腹部超音波室 1F（分機 32106）', '腹部超音波室 3F（分機 38316）'],
+    },
+    alerts: [],
+    purposes: [
+      '鑑別診斷與腹痛，原因待查。',
+      '異常肝功能（含 AST、ALT、ALP、r-GT、ALB）。',
+      '黃疸、腹部腫瘤、不明熱。',
+      '癌症患者疾病分期，術前評估。',
+      '病毒性肝炎患者定期追蹤。',
+      '腹腔膿瘍引流。',
+    ],
+    prePrepChecklist: [
+      '醫師安排檢查排程時間（腹部超音波室：1F-32106；3F-38316）。',
+      '準備電腦檢查單（[[b:Free echo 不需要單，但請在派遣時註明【無單】]]）。',
+      '依照排程或檢查室通知後送到 echo room。',
+      '[[y:NPO 6–8 小時]]。',
+    ],
+    postCare: ['檢查後觀察是否有不適的症狀並了解檢查結果。'],
+    fhirMappingHint: { category: 'imaging', keywords: ['abdominal ultrasound', 'abd echo'] },
+  },
+  {
+    id: 'egd',
+    number: 2,
+    group: 'common',
+    category: 'endoscopy',
+    nameZh: '胃鏡',
+    nameEn: 'Panendoscopy / Esophagogastroduodenoscopy',
+    abbr: 'EGD',
+    manualPage: 34,
+    searchAliases: [
+      '上消化道內視鏡',
+      '無痛胃鏡',
+      '胃鏡室',
+      '38317',
+      'midatin',
+      'fentanyl',
+      '管2',
+      '活動假牙',
+      '喉頭反射',
+    ],
+    summary: {
+      npo: [
+        '檢查前 NPO 6–8 小時',
+        '前一天晚餐採流質飲食',
+        '疑幽門狹窄者前 24–48 小時即採流質',
+      ],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: [
+        '靜脈留置針接 0.9% N/S 點滴輸注',
+        '無痛胃鏡帶藥：Midatin 1Amp',
+        '無痛胃鏡帶藥：※(管2) Fentanyl 100mcg/2ml 1Amp（帶醫囑單）',
+      ],
+      postBedrest: [
+        '檢查後 1 小時內暫不進食',
+        '先喝一口開水確認喉頭反射恢復',
+        '喉痛厲害可用溫生理食鹽水漱口',
+      ],
+      locationExt: ['胃鏡室（分機 38317）'],
+    },
+    alerts: [],
+    purposes: [
+      '診斷胃部疾病及了解消化性潰瘍情形進展與治療，例如：切除胃及瘜肉。',
+      '早期發現胃癌，可由形狀顏色看出。',
+      '治療食道靜脈曲張及出血。',
+    ],
+    prePrepChecklist: [
+      '醫師安排檢查排程時間（胃鏡室：38317）。',
+      '向病人解釋檢查目的與重要性，並簽署[[y:上消化道內視鏡檢查同意書]]。',
+      '檢查前一天晚餐應為流質飲食；若可能有幽門狹窄病人，應從檢查前 24–48 hrs 即攝取流質飲食；[[y:檢查前 NPO 6–8 小時]]。',
+      '請病人取下活動假牙。',
+      '檢查前 1–2 天不可施行胃 X 光檢查（例如：上腸胃道攝影）。',
+      '[[y:靜脈留置針接上點滴輸注（0.9% N/S）]]、攜帶電腦檢查單、填寫轉送交班單。',
+      '若為無痛胃鏡：[[y:推床、氧氣筒、氧氣鼻導管]]、帶藥物 [[r:Midatin 1Amp、※(管 2)Fentanyl 100mcg/2ml inj 1Amp（帶醫囑單）]]。',
+    ],
+    postCare: [
+      '[[y:檢查後 1 hr 內暫不進食]]，可先喝一口開水看喉頭反射是否恢復。',
+      '若喉痛更厲害，可用溫生理食鹽水漱口。',
+    ],
+    specialNotes: [
+      '若進行無痛式胃鏡，需簽署[[y:特殊檢查鎮靜同意書]]、[[y:自費靜脈意識麻醉無痛胃腸鏡同意書]]，或至麻醉科門診進行[[y:麻醉評估]]。',
+    ],
+    fhirMappingHint: { category: 'endoscopy', keywords: ['EGD', 'panendoscopy', 'gastroscopy'] },
+  },
+  {
+    id: 'colonoscopy',
+    number: 3,
+    group: 'common',
+    category: 'endoscopy',
+    nameZh: '大腸鏡',
+    nameEn: 'Colonoscopy',
+    abbr: 'Colon',
+    manualPage: 35,
+    searchAliases: [
+      'colonscopy',
+      '結腸鏡',
+      '下消化道內視鏡',
+      '無痛大腸鏡',
+      '清腸',
+      '瀉劑',
+      '水便',
+      'menthol oil',
+      'midatin',
+      'fentanyl',
+      '管2',
+    ],
+    summary: {
+      npo: [
+        '前一天 6pm 與當天 6am 給予清腸瀉劑',
+        '前晚 12MN NPO（除水及清腸藥物）',
+      ],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: [
+        '無痛大腸鏡帶藥：Midatin 1Amp',
+        '無痛大腸鏡帶藥：※(管2) Fentanyl 100mcg/2ml 1Amp（帶醫囑單）',
+      ],
+      postBedrest: [
+        '無腹脹即可進食',
+        '腹脹鼓勵翻身、半坐臥、下床活動與 Menthol Oil packing',
+        '觀察大便血絲或痔瘡出血',
+      ],
+      locationExt: ['內視鏡室（排程通知）'],
+    },
+    alerts: [],
+    purposes: [
+      '檢查結腸內黏膜有無紅、潰瘍、腫瘤或瘜肉等病變。',
+      '診斷潰瘍性結腸炎。',
+      '確定腫瘤、出血及阻塞部位。',
+      '切除瘜肉、活體組織切片檢查。',
+    ],
+    prePrepChecklist: [
+      '填寫[[y:下消化道內視鏡檢查同意書]]、[[b:清腸藥物自費同意書]]、填寫轉送交班單。',
+      '安排檢查時間。',
+      '清腸準備：使用清腸藥物，依醫囑[[y:檢查前一天 6pm、當天 6am]] 給予瀉劑清潔腸道；前晚 12MN NPO（除水及清腸藥物）。',
+      '大量飲水及排便至水便，如病人未解水便則依醫囑予清潔灌腸。',
+      '若為無痛大腸鏡：[[y:推床、氧氣筒、氧氣鼻導管]]、帶藥物 [[r:Midatin 1Amp、※(管 2)Fentanyl 100mcg/2ml inj 1Amp（帶醫囑單）]]。',
+    ],
+    postCare: [
+      '觀察病人有無腹脹、腹痛的現象。',
+      '若有腹脹則鼓勵翻身、半坐臥、下床活動與 Menthol Oil packing 使用。',
+      '若無腹脹則可進食。',
+      '若有肛門疼痛，可用溫水坐浴。',
+      '觀察腸黏膜有無損傷：如大便有無血絲、有無痔瘡出血。',
+    ],
+    specialNotes: [
+      '進行無痛式大腸鏡需簽署[[y:特殊檢查鎮靜同意書]]、[[y:自費靜脈意識麻醉無痛大腸鏡同意書]]，或至麻醉科門診進行[[y:麻醉評估]]。',
+    ],
+    fhirMappingHint: { category: 'endoscopy', keywords: ['colonoscopy'] },
+  },
+  {
+    id: 'ct',
+    number: 4,
+    group: 'common',
+    category: 'imaging',
+    nameZh: '電腦斷層攝影',
+    nameEn: 'Computerized Tomography',
+    abbr: 'CT',
+    manualPage: 36,
+    searchAliases: ['tonography', '顯影劑', '對比劑', '20#', '金屬', 'on call'],
+    summary: {
+      npo: [
+        '不打顯影劑免 NPO',
+        '腹部 CT 或使用顯影劑：NPO 至少 4 小時',
+      ],
+      preLabs: ['使用顯影劑依醫囑確認腎功能'],
+      ivLine: ['On 20# IC'],
+      postBedrest: ['臥床休息', '鼓勵多喝開水', '有打顯影劑者觀察有無過敏或休克'],
+      locationExt: ['電腦斷層室（時間 on call）'],
+    },
+    alerts: [],
+    purposes: [
+      '對腫瘤作針吸式活組織病理檢查。',
+      '對體內膿腫之診斷及引流治療；對體內囊胞之診斷及針吸式抽取治療。',
+      '對於腫瘤之分期及放射線治療病灶之正確定位。',
+    ],
+    prePrepChecklist: [
+      '醫師開立醫囑後，檢查時間 on call。',
+      '呼吸困難者應使呼吸道通暢（如：抽痰、給氧）。',
+      '簽署[[y:注射對比劑電腦斷層檢查須知]]。',
+      '不打顯影劑可不必 NPO，[[b:腹部電腦斷層及要使用顯影劑皆須 NPO 至少 4 小時]]。',
+      '換手術衣且[[r:身上不可有任何金屬物品]]，[[y:On 20# IC]]。',
+      '攜帶檢查申請單；有打顯影劑者要填轉送交班單。',
+    ],
+    postCare: [
+      '檢查後請病人臥床休息，鼓勵多喝開水。',
+      '有注射顯影劑者，觀察有無[[r:過敏、休克]]等反應。',
+    ],
+    fhirMappingHint: { category: 'imaging', keywords: ['CT', 'computed tomography'] },
+  },
+  {
+    id: 'mri',
+    number: 5,
+    group: 'common',
+    category: 'imaging',
+    nameZh: '核磁共振掃描',
+    nameEn: 'Magnetic Resonance Imaging',
+    abbr: 'MRI',
+    manualPage: 36,
+    searchAliases: ['磁振造影', '22#', '心臟節律器', '金屬', 'abd mri', '對比劑'],
+    summary: {
+      npo: [
+        '原則免 NPO',
+        '腹部 MRI（Abd MRI）或使用顯影劑須 NPO',
+      ],
+      preLabs: ['使用顯影劑依醫囑確認腎功能'],
+      ivLine: ['On 22# IC 即可'],
+      postBedrest: ['臥床休息', '鼓勵多喝開水', '有打顯影劑者觀察有無過敏或休克'],
+      locationExt: ['磁振造影室（時間 on call）'],
+    },
+    alerts: [],
+    purposes: [
+      '診斷腫瘤、小腦天幕腫；實質或囊狀的脊髓腫瘤。',
+      '診斷任何形式顱內出血。',
+      '診斷心肌梗塞和先天性心臟病；診斷骨、肌肉系統的疾病。',
+    ],
+    prePrepChecklist: [
+      '醫師開立醫囑後，檢查時間 on call。',
+      '呼吸困難者應使呼吸道通暢（如：放氣管內管、抽痰、給氧）。',
+      '無法合作的患者應依醫囑給予鎮靜劑。',
+      '[[b:On 22# IC 即可]]。',
+      '簽署[[y:磁振造影檢查須知]]或[[y:注射對比劑磁振造影劑檢查須知]]（須施打顯影劑者）、填寫[[y:磁振造影檢查病人評估單]]。',
+      '不必 NPO，但 [[y:Abd MRI 須 NPO 及使用顯影劑者須要 NPO]]。',
+      '換手術衣且[[r:身上不可有任何金屬物品]]。',
+      '[[b:留意有心臟節律器病人，應確認是否可進行此項檢查]]。',
+      '[[y:填寫磁振造影檢查病人評估單（電子）]]、檢查申請單；有打顯影劑者填轉送交班單。',
+    ],
+    postCare: [
+      '檢查後令病人臥床休息，鼓勵多喝開水。',
+      '有注射顯影劑者，觀察有無[[r:過敏、休克]]等反應。',
+    ],
+    fhirMappingHint: { category: 'imaging', keywords: ['MRI', 'magnetic resonance'] },
+  },
+  {
+    id: 'enteroscopy',
+    number: 6,
+    group: 'common',
+    category: 'endoscopy',
+    nameZh: '小腸鏡',
+    nameEn: 'Enteroscopy',
+    abbr: 'Enteroscopy',
+    manualPage: 37,
+    searchAliases: ['enteronscopy', '氣囊輔助', 'niflec', 'fleet', '清腸', '手術排程', '黑便', 'q2h'],
+    summary: {
+      npo: [
+        '前一天 6pm 與當天 6am 清腸（Niflec／Fleet）',
+        '前晚 12MN NPO（除水及清腸藥物）',
+        '術後禁食 6 小時',
+      ],
+      preLabs: ['依手術／麻醉會診常規'],
+      ivLine: ['依手術室／麻醉常規'],
+      postBedrest: [
+        '術後禁食 6 小時（無腹脹依醫囑進食）',
+        '監測生命徵象 Q2H×3 次',
+        '觀察腹脹、腹痛與解黑便',
+      ],
+      locationExt: ['醫師排手術排程（會診麻醉科）'],
+    },
+    alerts: [],
+    purposes: [
+      '內視鏡診斷、小腸鏡病理切片與診斷；小腸鏡切片細菌培養。',
+      '小腸鏡止血治療、瘜肉切除、染色標記定位、異物取出、腸道狹窄氣球擴張術、經小腸鏡膽道取膽道結石術或治療。',
+    ],
+    prePrepChecklist: [
+      '醫師排手術排程並填寫[[b:小腸內視鏡檢查同意書（氣囊輔助型小腸內視鏡檢查同意書）、清腸藥物自費同意書、手術同意書、會診麻醉科、手術病人部位及程序辨識單、更換手術衣]]。',
+      '清腸準備：使用清腸藥物（Niflec、Fleet），依醫囑檢查前一天 6pm、當天 6am 給予瀉劑清潔腸道；前晚 12MN NPO（除水及清腸藥物）。',
+      '大量飲水及排便至水便，如病人未解水便則依醫囑予清潔灌腸。',
+    ],
+    postCare: [
+      '觀察病人有無腹脹、腹痛的現象，[[b:術後禁食 6 小時]]，若無腹脹可依醫囑進食。',
+      '若有腹脹則鼓勵翻身、半坐臥、下床活動與 Menthol Oil packing 使用。',
+      '觀察腸黏膜有無損傷：如解黑便。',
+      '檢查後需密集監測生命徵象並記錄，依術後評估予[[y:監測生命徵象 Q2H×3 次]]。',
+    ],
+    fhirMappingHint: { category: 'endoscopy', keywords: ['enteroscopy'] },
+  },
+  {
+    id: 'capsule-enteroscopy',
+    number: 7,
+    group: 'common',
+    category: 'endoscopy',
+    nameZh: '膠囊內視鏡',
+    nameEn: 'Capsule Enteroscopy',
+    abbr: 'Capsule',
+    manualPage: 37,
+    searchAliases: ['膠囊', 'gascon', '30cc', 'primperan', '電磁波', '自費', '清流質', '淋浴'],
+    summary: {
+      npo: [
+        '前一天清腸準備',
+        '檢查前 NPO（包含水）6–8 小時',
+        '吞膠囊後 2 小時清澈流質、5 小時清淡軟質',
+      ],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: ['不需特別管路', '備 Gascon 藥水 30cc（準備室）'],
+      postBedrest: [
+        '12 小時後或依醫囑移除機器',
+        '密切觀察排便，排出拍照通知（膠囊免回收）',
+        '避開強電磁波（手機、吹風機）',
+      ],
+      locationExt: ['病房配戴（廠商協助）'],
+    },
+    alerts: [],
+    purposes: ['吞服膠囊內視鏡進行消化道（小腸）影像檢查。'],
+    prePrepChecklist: [
+      '向病人解釋檢查目的及過程，並填寫[[y:自費同意書]]。',
+      '前一天進行[[b:清腸]]準備。',
+      '[[y:NPO（包含水）6–8 小時]]。',
+      '備 Gascon 藥水 30cc（單位放在準備室，廠商會使用）。',
+      '教導病人可先淋浴。',
+    ],
+    postCare: [
+      '教導病人密切觀察排便，[[y:若發現膠囊排出，可拍照通知護理師（膠囊不用回收）]]；若仍未見膠囊排出，可追蹤 KUB、[[y:依醫囑給予 Primperan 使用]]。',
+      '12 小時後或依醫師醫囑移除機器。',
+      '[[y:在吞下膠囊後 2 小時可以攝取清澈的流質飲食]]，如開水、運動飲料（勿攝取深色流質飲食，如西瓜汁、葡萄汁等），5 小時後可以吃清淡軟質的食物，如稀飯；在整個檢測結束後即可恢復正常飲食（若病人有特殊飲食限制，依醫囑為主）。',
+      '[[r:避免接近電磁波強的地方]]（例如：行動電話、吹風機等）。',
+    ],
+    fhirMappingHint: { category: 'endoscopy', keywords: ['capsule endoscopy', 'capsule enteroscopy'] },
+  },
+  {
+    id: 'paracentesis',
+    number: 8,
+    group: 'common',
+    category: 'interventional',
+    nameZh: '腹腔穿刺放液術',
+    nameEn: 'Abdominal Paracentesis',
+    abbr: 'Paracentesis',
+    manualPage: 39,
+    searchAliases: [
+      '放腹水',
+      '腹水',
+      '20號長針',
+      'cytology',
+      '15001',
+      '15008',
+      '15018',
+      'sodium citrate',
+      '1:9',
+      'cell block',
+      'ada',
+      'adenosine deaminase',
+      '紫頭',
+      '綠頭',
+      '藍蓋',
+      '細胞室',
+    ],
+    summary: {
+      npo: ['不需 NPO'],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: ['備 20 號長針 cath（穿刺用）', '備 IV set 與引流空瓶'],
+      postBedrest: [
+        'SBP 90 低血壓者每引流 1000cc 量一次 V/S',
+        '注意休克症狀、保暖與末梢血循',
+        '觀察穿刺孔有無滲液或出血（浸濕即換敷料）',
+      ],
+      locationExt: ['床邊執行（超音波定位）'],
+    },
+    alerts: [],
+    purposes: [
+      '排除腹水以減輕腹水壓力引起之症狀，如：腹脹、肺擴張受限（呼吸困難）、組織間隙及細胞水腫、腹部壓迫及皮膚循環不良。',
+      '分析腹水做生化學、細胞學及病理學診斷，或做培養以分析其感染源。',
+    ],
+    prePrepChecklist: [
+      '備物：洞巾或無菌治療巾、無菌手套、引流空瓶、紗布、小藥杯、2% 克菌寧＋棉棒。',
+      '備物：[[y:20 號長針 cath]]、3M 或 Mefix、20 c.c. 空針、IV set。',
+      '備妥各類所需試管（CBC/DC 管、綠頭生化、藍色離心管×2），[[y:Cytology 需加 1:9 4% Sodium Citrate]]。',
+    ],
+    patientPrep: [
+      '排空膀胱，醫師進行[[y:腹部超音波掃描確定部位]]。',
+      '填寫[[y:腹腔引流同意書]]。',
+    ],
+    procedureSteps: [
+      '將用物備於 bed side，病人採適當舒適姿勢準備引流。',
+      '由醫師決定穿刺部位並做 mark（避開肚臍旁 3 公分）。',
+      '醫師消毒穿刺部位、戴手套，鋪洞巾或無菌治療巾（不一定會鋪）。',
+      '20 號長針 cath 穿刺，醫師以 20 c.c. 空針抽腹水送檢，穿刺後以 Mefix 小藥杯固定或紗布固定。',
+      '完成腹腔放液後取出針頭，執行傷口消毒並以無菌紗布覆蓋、膠布固定。',
+    ],
+    specimenGuide: [
+      { name: 'Routine (Ascitic fluid) 鏡檢', tube: '紫頭 CBC 管', volume: '約 2 c.c.' },
+      {
+        name: 'Ascites 生化',
+        tube: '綠頭 PST 管',
+        volume: '約 3 c.c.',
+        note: 'Glucose、Chloride、LDH、Albumin、Total-Protein',
+      },
+      { name: 'Ascites culture (Aer & Anaerobic)', tube: '藍蓋 15ml 無菌管', volume: '約 3 c.c.' },
+      { name: 'Adenosine deaminase (ADA) 外送', tube: '藍蓋 15cc 無菌管', volume: '約 15 c.c.' },
+      {
+        name: 'Body fluid Cytology（體液細胞檢查）',
+        tube: '藍蓋 15ml 無菌管（其餘）或 50cc',
+        volume: '1.5 c.c. Sodium citrate + 13.5 c.c. 檢體',
+        note: '檢查碼 15001 及 15008 需 50 c.c. 檢體量',
+      },
+      {
+        name: 'Fluid Cytology plus cell block（15018）',
+        tube: '藍蓋 50ml 無菌管',
+        volume: '5 c.c. Sodium citrate + 45 c.c. 檢體',
+        note: '體液細胞檢查加細胞切片',
+      },
+    ],
+    specimenNotes: [
+      '※ Cytology 收件服務時間：[[y:週一至週五 08:00–12:00；13:30–17:30]] 傳送至細胞室收件，下班後及例假日請採檢單位自行保存檢體。',
+      '※ [[b:體液檢體（胸水、腹水及心包膜液）需加抗凝固劑（凝固劑：檢體＝1：9）]]；CSF 檢體不加任何抗凝劑，若有血液時才需加入抗凝劑。',
+    ],
+    postCare: [
+      '[[b:血壓較低病人（SBP 90 mmHg），引流時至少每 1000 CC 要測量一次生命徵象]]，以注意有無休克症狀發生，並給予病人適當保暖、注意末梢血循。',
+      '記錄：穿刺時間、流出液體的量、顏色、氣味、性質。',
+      '注意有無滲液或出血自穿刺孔流出，如已浸濕應立刻更換敷料以防感染。',
+    ],
+    fhirMappingHint: { category: 'interventional', keywords: ['paracentesis', 'ascites'] },
+  },
+  {
+    id: 'liver-biopsy',
+    number: 9,
+    group: 'common',
+    category: 'interventional',
+    nameZh: '肝臟切片檢查',
+    nameEn: 'Liver Biopsy',
+    abbr: 'Liver Biopsy',
+    manualPage: 40,
+    searchAliases: [
+      '肝切片',
+      '1公斤',
+      '1kg',
+      '砂袋',
+      '右側臥',
+      '右側躺',
+      'tramal',
+      'tramator',
+      '健檢中心',
+      '反彈痛',
+      'pt',
+      'ptt',
+    ],
+    summary: {
+      npo: ['NPO 6–8 小時'],
+      preLabs: ['血小板（Platelet）', 'PT、PTT', 'Bleeding time（視需要）'],
+      ivLine: ['接上點滴輸液', '送檢前依醫囑病房先打 Tramator (Tramal) 1Amp IVD STAT（不一定會打）'],
+      postBedrest: [
+        '1 公斤砂袋壓迫右側臥 6 小時（24 小時內盡量臥床）',
+        'V/S 學理監測共 9 小時：15分×4 → 30分×4 → 1小時×2 → 2小時×2',
+        '腹脹或腹部反彈痛立即通知醫師',
+      ],
+      locationExt: ['健檢中心 3 樓腹部超音波室', '內科 3 樓腹部超音波室'],
+    },
+    alerts: [],
+    purposes: ['抽取病人肝臟組織，用來確立診斷及做為肝病病情進展之判斷。'],
+    prePrepChecklist: [
+      '解釋及填妥[[y:超音波導引經皮細針抽吸暨組織切片檢查同意書]]。',
+      '預先檢查[[y:血小板、PT、PTT]] 是否正常（Bleeding time 視需要）。',
+      '[[y:NPO 6–8 小時]]。',
+      '更換手術衣、接上點滴輸液。',
+      '備推床、[[y:CD 碗、治巾一包、砂袋 1 公斤、病理單]]帶至檢查室。',
+      '送檢查前依醫囑在病房先施打 Tramator 100mg/2ml/amp (Tramal) 1Amp IVD STAT（依醫囑指示，不一定會打）。',
+      '在健檢中心 3 樓或內科 3 樓腹部超音波室執行。',
+    ],
+    postCare: [
+      '依醫囑協助病人[[y:右側臥，砂袋務必壓迫到傷口]]，必要時以床單墊於穿刺處。',
+      '檢查後密集監測生命徵象並記錄（以醫囑為主；學理：[[y:15 分鐘×4 (1Hr) → 30 分鐘×4 (2Hr) → 1 小時×2 (2Hr) → 2 小時×2 (4Hr)，達 9 小時]]）。',
+      '囑病人[[y:右側躺 6 小時後]]，若無不適即可下床走動，24 小時內盡量臥床休息。',
+      '[[r:若病人有腹脹或腹部反彈疼痛，應立刻通知醫師]]，並測量生命徵象之變化。',
+    ],
+    fhirMappingHint: { category: 'interventional', keywords: ['liver biopsy'] },
+  },
+  {
+    id: 'ugi',
+    number: 10,
+    group: 'common',
+    category: 'imaging',
+    nameZh: '上腸胃道攝影',
+    nameEn: 'Upper Gastrointestinal Series',
+    abbr: 'UGI',
+    manualPage: 40,
+    searchAliases: ['上消化道攝影', '硫酸鋇', '鋇劑', '白色大便', '造影劑'],
+    summary: {
+      npo: ['前晚採清淡飲食', 'NPO 6–8 小時'],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: ['不需特別管路'],
+      postBedrest: [
+        '檢查後可進食普通食物',
+        '鼓勵多喝開水以利硫酸鋇排出',
+        '解釋白色大便是正常的（第二天仍未解請示醫師）',
+      ],
+      locationExt: ['放射科／X 光室'],
+    },
+    alerts: [],
+    purposes: [
+      '檢查上腸胃道（胃及十二指腸）有無潰瘍、腫瘤、憩室、惡性浸潤。',
+      '發現器官上有任何解剖或功能的異常情形。',
+    ],
+    prePrepChecklist: [
+      '安排檢查時間。',
+      '簽署[[y:消化道攝影檢查同意書、造影劑同意書]]。',
+      '檢查前晚採清淡飲食。',
+      '[[y:NPO 6–8 小時]]。',
+      '穿手術衣。',
+      '帶同意書、電腦檢查單、填寫轉送交班單。',
+    ],
+    postCare: [
+      '檢查後病人可進食普通食物。',
+      '[[y:鼓勵病人多喝開水]]，以利硫酸鋇排出。',
+      '[[y:向病人解釋白色大便是正常的]]。',
+      '觀察病人解便的情形，如第二天仍無解白色大便，則請示醫師，需要時給予灌腸。',
+    ],
+    fhirMappingHint: { category: 'imaging', keywords: ['UGI', 'upper GI'] },
+  },
+  {
+    id: 'lgi',
+    number: 11,
+    group: 'common',
+    category: 'imaging',
+    nameZh: '下腸胃道攝影',
+    nameEn: 'Lower Gastrointestinal Series',
+    abbr: 'LGI',
+    manualPage: 42,
+    searchAliases: ['low gastro-intstinal', '下消化道攝影', '32100', 'magvac', 'gascon', 'dulcolax', '鋇劑', '白色大便'],
+    summary: {
+      npo: [
+        '前晚 7pm 喝 >500ml 水',
+        '前晚 9pm 喝 200ml Magvac＋Gascon 4#＋Dulcolax 3#',
+        '前晚 12MN NPO（但可喝大量水至檢查完畢）',
+      ],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: ['不需特別管路'],
+      postBedrest: [
+        '無不適即可進食',
+        '多喝水、吃蔬果與翻身促鋇劑排出',
+        '觀察一天內是否解出白色大便（屬正常）',
+      ],
+      locationExt: ['X 光登記室（分機 32100）'],
+    },
+    alerts: [],
+    purposes: [
+      '觀察大腸全部（包括盲腸）外形及各部分運動情形，以查看功能上是否有病變。',
+      '檢查大腸形狀有無解剖異常、通過障礙、潰瘍、憩室或瘜肉以幫助診斷。',
+    ],
+    prePrepChecklist: [
+      '安排檢查時間（X 光登記室：32100）。',
+      '簽署[[y:消化道攝影檢查同意書、造影劑同意書]]。',
+      '[[y:前晚 7pm 喝大於 500ml 的水]]。',
+      '[[y:前晚 9pm 喝 200ml Magvac、口服 Gascon 4#、Dulcolax 3#]]（依醫囑給予）。',
+      '[[y:前晚 12MN NPO，但可喝大量水至檢查完畢]]。',
+      '大量飲水及排便至解水便。',
+      '帶同意書、電腦檢查單、填寫轉送交班單、穿手術衣。',
+    ],
+    postCare: [
+      '觀察病人有無不適反應（如腹痛、腹脹等應報告醫師），若無不適則可進食。',
+      '鼓勵多喝水、吃蔬菜、水果、翻身活動等，以促進鋇劑排出、避免便祕。',
+      '觀察病人一天內有無解出白色大便。',
+      '[[y:向病人解釋會解出白色大便是正常的]]。',
+      '如病人覺肛門疼痛，可給潤滑劑或溫水坐浴。',
+    ],
+    fhirMappingHint: { category: 'imaging', keywords: ['LGI', 'lower GI'] },
+  },
+  {
+    id: 'ercp',
+    number: 12,
+    group: 'common',
+    category: 'endoscopy',
+    nameZh: '逆行性膽胰道攝影',
+    nameEn: 'Endoscopic Retrograde Cholangiopancreatography',
+    abbr: 'ERCP',
+    manualPage: 42,
+    searchAliases: [
+      '膽胰管',
+      'buscopan',
+      'midatin',
+      'fentanyl',
+      '管2',
+      'urografin',
+      '內科一樓',
+      '透視攝影室',
+      '柏油便',
+      '胸罩',
+    ],
+    summary: {
+      npo: ['術前 NPO 6–8 小時', '術後通常至少 NPO 4 小時（依醫囑）'],
+      preLabs: ['PT、PTT 或 Bleeding Time'],
+      ivLine: [
+        '依醫囑接上靜脈點滴注射',
+        '帶藥：Buscopan 1Amp、Midatin 1Amp',
+        '帶藥：※(管2) Fentanyl 100mcg/2ml 1Amp（帶醫囑單）',
+        'Urografin 1vial 不須帶藥',
+      ],
+      postBedrest: [
+        '推床返室',
+        '坐起前先詢問有無頭暈',
+        '觀察意識變化、腹痛與解柏油便',
+      ],
+      locationExt: ['內科 1 樓透視攝影室（W1、W4 下午，時間 on call）'],
+    },
+    alerts: [],
+    purposes: ['利用側視十二指腸鏡，經由十二指腸乳頭進行膽胰系統之放射性檢查及治療。'],
+    prePrepChecklist: [
+      '醫師開立醫囑後，檢查時間 on call。',
+      '向病人解釋檢查目的及過程並填[[y:膽胰管內視鏡診治同意書]]。',
+      '須有 [[y:PT、PTT data 或 Bleeding Time]]。',
+      '[[y:NPO 6–8 小時]]。',
+      '[[y:換手術衣]]（並先去除活動性假牙、手飾、手錶、眼鏡，女性要脫掉胸罩）。',
+      '病人排空膀胱、依醫囑接上靜脈點滴注射。',
+      '帶檢查申請單、點轉送交班單。',
+      '[[b:依醫囑指示帶藥如：Buscopan 1Amp、Midatin 1Amp]]、[[r:※(管 2)Fentanyl 100mcg/2ml inj 1Amp（帶醫囑單）]]；[[y:Urografin 1vial（不須帶藥）]]。',
+      '備推床及滑板各一個、氧氣筒、氧氣鼻導管。',
+      '在內科一樓透視攝影室執行檢查（通常 W1 和 W4 下午為腸胃科檢查時段）。',
+    ],
+    postCare: [
+      '以推床推病人回病房，並依醫囑決定 NPO 時間（[[b:通常至少 NPO 四小時]]）。',
+      '病人要坐起來時，必須詢問有無頭暈情形，如有應先躺下休息至恢復為止。',
+      '注意病人意識變化與觀察有無[[r:腹痛、解柏油便]]。',
+    ],
+    fhirMappingHint: { category: 'endoscopy', keywords: ['ERCP'] },
+  },
+]), ...([
+  {
+    id: 'esd',
+    number: 13,
+    group: 'common',
+    category: 'endoscopy',
+    nameZh: '內視鏡黏膜下剝離術',
+    nameEn: 'Endoscopic Submucosal Dissection',
+    abbr: 'ESD',
+    manualPage: 44,
+    searchAliases: ['黏膜下剝離', '內視鏡室一', 'niflec', 'fleet', '抗凝血', '穿孔', 'npo到隔天', 'q2h'],
+    summary: {
+      npo: [
+        '前一天 6pm 與當天 6am 清腸（Niflec／Fleet）',
+        '前晚 12MN NPO（除水及清腸藥物）',
+        '術後一律 NPO 到隔天查房',
+      ],
+      preLabs: ['抽血評估凝血功能', '服用抗凝血藥物須依醫囑停藥'],
+      ivLine: ['依手術／麻醉常規', '依醫囑預防性給予抗生素'],
+      postBedrest: [
+        '術後一律 NPO 到隔天（主治醫師查房確認後進食）',
+        '監測生命徵象 Q2H×3 次',
+        '密切觀察出血、穿孔與腹痛',
+      ],
+      locationExt: ['內視鏡室一（會診麻醉科）'],
+    },
+    alerts: [],
+    purposes: ['利用內視鏡的方式將腫瘤切除（檢查地點：內視鏡室一）。'],
+    prePrepChecklist: [
+      '填寫[[y:消化道內視鏡黏膜下剝離術同意書、手術同意書]]、[[b:清腸藥物自費同意書]]、[[y:會診麻醉科、手術病人部位及程序辨識單、更換手術衣]]。',
+      '清腸準備：使用清腸藥物（Niflec、Fleet），依醫囑[[y:檢查前一天 6pm、當天 6am]] 給予瀉劑清潔腸道；前晚 12MN NPO（除水及清腸藥物）。',
+      '大量飲水及排便至水便，如病人未解水便則依醫囑予清潔灌腸。',
+      '依醫囑預防性給予抗生素使用。',
+      '[[y:抽血評估凝血功能]]，若有服用[[r:抗凝血藥物需依醫師指示停藥]]。',
+    ],
+    postCare: [
+      '術後建議使用制酸劑及黏膜保護劑預防出血，若有出血情形可能會進行內視鏡止血術；術後應密切觀察有無[[r:出血與穿孔、腹痛]]情形。',
+      '術後評估予[[y:監測生命徵象 Q2H×3 次]]並記錄。',
+      '[[b:術後一律 NPO 到隔天，由主治醫師查房後確認是否可以進食]]。',
+    ],
+    fhirMappingHint: { category: 'endoscopy', keywords: ['ESD', 'endoscopic submucosal dissection'] },
+  },
+  {
+    id: 'rfa',
+    number: 14,
+    group: 'common',
+    category: 'interventional',
+    nameZh: '射頻腫瘤燒灼術',
+    nameEn: 'Radiofrequency Tumor Ablation',
+    abbr: 'RFA',
+    manualPage: 44,
+    searchAliases: [
+      '電燒',
+      '射頻',
+      '左手',
+      '延長線',
+      '剃雉',
+      '大腿中段',
+      '電極片',
+      '1kg+2kg',
+      '冰塊',
+      '食道rfa',
+      'midatin',
+      'dormicum',
+      'fentanyl',
+      '管2',
+      '右側臥',
+    ],
+    summary: {
+      npo: ['NPO 6–8 小時'],
+      preLabs: ['F/U PT、PTT、Bleeding time 正常'],
+      ivLine: [
+        '點滴打在左手＋延長線（盡量周邊 line）',
+        '帶藥：Midatin 1Amp',
+        '帶藥：※(管2) Fentanyl 100mcg/2ml 1Amp（帶醫囑單）',
+      ],
+      postBedrest: [
+        '砂袋壓迫右側臥 6 小時（24 小時內盡量臥床）',
+        'V/S 學理監測共 9 小時：15分×4 → 30分×4 → 1小時×2 → 2小時×2',
+        '衛教穿刺處出血、濕黏、麻木或冰冷感立即告知',
+      ],
+      locationExt: ['檢查室（使用推床與滑板）'],
+    },
+    alerts: [],
+    purposes: ['經皮穿肝腫瘤射頻燒灼治療（或食道 RFA）。'],
+    prePrepChecklist: [
+      '經醫師解釋後，填寫[[y:經皮穿肝腫瘤射頻治療同意書]]。',
+      '[[y:F/U PT、PTT、Bleeding time 正常]]。',
+      '[[y:NPO 6–8 小時]]。',
+      '檢查當天更換手術衣：[[y:正穿，請病人包尿布或尿套]]。',
+      '[[r:打點滴在左手且要加延長線]]（盡量周邊 line）。',
+      '[[y:剃雉大腿中段]]，以利燒灼術時黏上電極片。',
+      '備[[y:推床、滑板]]、檢查電腦單、填寫轉送交班單。',
+      '備物與帶藥：[[y:1kg + 2kg 砂袋、接點滴＋延長管、一大袋冰塊（若做食道 RFA 可不用帶冰塊）]]、治巾、CD 碗、氧氣筒、氧氣鼻導管、[[r:Midatin 1Amp、※(管 2)Fentanyl 100mcg/2ml inj 1Amp（帶醫囑單）]]。',
+    ],
+    postCare: [
+      '檢查後密集監測生命徵象並記錄（以醫囑為主；學理：[[y:起初 1 小時內 15 分鐘量一次 → 之後 2 小時每 30 分鐘量一次 → 再來 1 小時量一次×2 次 → 最後每 2 小時量一次×2 次，達 9 小時]]）。',
+      '依醫囑協助病人[[y:右側臥，砂袋務必壓迫到傷口]]，必要時以床單墊於穿刺處。',
+      '[[y:右側躺 6 小時後]]，若無不適可下床走動，24 小時內盡量臥床休息。',
+      '衛教穿刺部位若有[[r:出血、濕黏、麻木或冰冷感]]，立即告知醫護人員。',
+    ],
+    fhirMappingHint: { category: 'interventional', keywords: ['RFA', 'radiofrequency ablation'] },
+  },
+  {
+    id: 'angiography',
+    number: 15,
+    group: 'common',
+    category: 'interventional',
+    nameZh: '血管攝影',
+    nameEn: 'Angiography',
+    abbr: 'Angio',
+    manualPage: 46,
+    searchAliases: ['栓塞', '2kg', '砂袋', '鼠蹊', '剃雉', '足背脈搏', '宜拉繃帶', '尿套', '尿布'],
+    summary: {
+      npo: ['NPO 6–8 小時'],
+      preLabs: ['PT、PTT、Platelet 或 BT'],
+      ivLine: ['On IC ＋延長線 Keep IV line（接 N/S 點滴）'],
+      postBedrest: [
+        '絕對臥床平躺 6 小時',
+        '2kg 砂袋壓迫 6–8 小時（無出血方可移除）',
+        'Check V/S 與足背脈搏 Q1H×6 小時',
+        '宜拉繃帶一天後移除',
+      ],
+      locationExt: ['放射科血管攝影室（會診放射科排定）'],
+    },
+    alerts: [],
+    purposes: [
+      '直接或間接將適當顯影劑注射到營養動脈系統並立刻照相，獲取顯影劑分布於動脈、微血管及靜脈內之影像，協助診斷有無腫瘤、畸形、血腫等病變。',
+    ],
+    prePrepChecklist: [
+      '會診放射科、經放射診斷科醫師會診後排定檢查時間（若主治醫師認為需緊急處理，可先電話告知放射科排定）。',
+      '填寫[[y:血管攝影檢查及血管栓塞術同意書、對比劑注射同意書]]。',
+      '檢查前須 Check [[y:PT、PTT、Platelet 或 BT]]。',
+      '[[y:兩側鼠蹊部及會陰部、恥骨聯合到大腿中段須剃雉]]。',
+      '換手術衣。',
+      '[[y:NPO 6–8 小時]]。',
+      '[[y:On Foley 或男性尿套、女性穿尿布]]。',
+      '[[y:On IC ＋延長線 Keep IV line（接上 N/S 點滴）]]。',
+      '填寫轉送交班單、帶電腦檢查單、[[y:2kg 砂袋 1 個]]。',
+    ],
+    postCare: [
+      '[[r:絕對臥床平躺六小時]]。',
+      '[[y:Check V/S、足背脈搏 Q1H for 6 hrs]]（或依醫囑）、觀察是否出血、紅腫，如有休克及其他異狀請急速聯絡醫師處理。',
+      '[[y:砂袋需壓迫 6–8 小時後]]，無出血現象方可移除。',
+      '[[y:宜拉繃帶一天後即可移除]]。',
+      '抗生素須持續使用至少兩天。',
+      '鼓勵患者多喝水或先將點滴調快，以免脫水或口渴。',
+    ],
+    fhirMappingHint: { category: 'interventional', keywords: ['angiography'] },
+  },
+  {
+    id: 'tace',
+    number: 16,
+    group: 'common',
+    category: 'interventional',
+    nameZh: '肝動脈血管化學栓塞術',
+    nameEn: 'Transcatheter Arterial Chemo-Embolization',
+    abbr: 'TACE',
+    manualPage: 47,
+    searchAliases: [
+      '栓塞',
+      '化療栓塞',
+      'pharmorubicin',
+      'demerol',
+      'demeral',
+      '2kg',
+      '砂袋',
+      '止血棉',
+      '3hrs',
+      '右腿平直',
+      '化療調配室',
+      '發燒',
+    ],
+    summary: {
+      npo: ['術前 NPO 6–8 小時', '返室無特殊變化 2 小時後可先喝水再進食'],
+      preLabs: ['須有 PT、APTT 報告（不須列印）'],
+      ivLine: [
+        'On IC ＋加延長線 Keep IV line',
+        '送檢前病房先施打 Demerol (50mg) 1Amp IM STAT',
+        'Pharmorubicin 化療室配畢直送病房（緊急才電聯）',
+      ],
+      postBedrest: [
+        '絕對臥床 6 小時（24 小時盡量臥床）',
+        '2kg 砂袋壓右側腹股溝 6 小時（自費止血棉壓 3 小時）',
+        '保持右腿平直勿彎曲',
+        'V/S（建議含右下肢足背動脈）Q2H×3 次',
+      ],
+      locationExt: ['血管攝影室（會診放射科）'],
+    },
+    alerts: [],
+    purposes: [
+      '用來控制出血，如肝動脈破裂之出血、血管瘤之大小出血。',
+      '可用來改善局部不適之症狀。',
+      '可用來局限癌症細胞之範圍，減少擴散。',
+    ],
+    prePrepChecklist: [
+      '會診放射科後，通知檢查時間及須準備之藥物。',
+      '經醫師解釋後，填寫[[y:動脈肝臟腫瘤栓塞術同意書、化學藥物治療同意書]] [[b:共二份]]，以及 [[y:Pharmorubicin 藥物同意書]]。',
+      '須有 [[y:PT、APTT 報告]]（不須列印）。',
+      '[[y:剃雉雙側腹股溝、恥骨聯合到大腿中段]]。',
+      '[[y:NPO 6–8 小時]]；換手術衣。',
+      '檢查當日：男生用尿套或女生使用尿布。',
+      '[[y:On IC ＋加延長線、Keep IV line]]。',
+      '帶檢查電腦單、填寫轉送交班單、[[y:2kg 砂袋]]、推床及滑板到血管攝影室。',
+      '[[b:待醫師 Key 化療單 Pharmorubicin，化療調配室調配化療藥完成會直接送回病房，除非緊急送 TACE 才須主動聯絡化療調配室緊急配藥]]。',
+      '送檢查前在病房先給予施打 [[r:Demerol (50mg) 1Amp IM STAT]]。',
+    ],
+    postCare: [
+      '觀察[[y:生命徵象 Q2H×3 次]]（建議也監測右下肢足背動脈 Q2H×3 次）。',
+      '[[r:絕對臥床休息 6 小時並將砂袋加壓於右側腹股溝傷口 6 hrs]]（[[y:自費止血棉壓 3 hrs]]，加壓時間轉送交班單上會寫），同時保持[[r:右腿平直勿彎曲]]以防出血。',
+      '6 小時後可坐起或下床活動，但盡量臥床 24 小時。',
+      '返室無特殊變化，[[y:兩小時後可視情況先喝水再進食]]；若病人有噁心、嘔吐，可依醫囑暫時 NPO。',
+      '注意病人排尿狀況，視情況可給予暫時導尿以減輕不適。',
+      '依醫囑給予點滴補充並鼓勵多喝開水，以利顯影劑排出。',
+      '栓塞後數日到一星期內病人常有發燒、腹痛、嘔吐等，依醫囑予以症狀處理。',
+      '傷口敷料 24 hrs 後始可移除，更換小紗覆蓋並觀察傷口情形。',
+    ],
+    fhirMappingHint: { category: 'interventional', keywords: ['TACE', 'chemoembolization'] },
+  },
+  {
+    id: 'peg',
+    number: 17,
+    group: 'common',
+    category: 'endoscopy',
+    nameZh: '經皮內視鏡胃造廔管置放或替換術',
+    nameEn: 'Percutaneous Endoscopic Gastrostomy',
+    abbr: 'PEG',
+    manualPage: 48,
+    searchAliases: [
+      '胃造廔',
+      '胃造口',
+      '林敬斌',
+      'e-adult-113',
+      't-adult-178',
+      'ar包',
+      'y紗',
+      '灌食',
+      '5% glucose',
+    ],
+    summary: {
+      npo: ['術前禁食 6–8 小時', '術後灌食依「初次置放」或「到期置換」切換卡執行'],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: ['接上 IV', '準備 O2 桶'],
+      postBedrest: [
+        '當天不須特別換藥（除非滲血或滲液嚴重，並用 Y 紗）',
+        '務必區分初次置放（E-Adult-113）與置換（T-Adult-178）灌食時程',
+      ],
+      locationExt: ['內視鏡室', '林敬斌醫師可能排手術室'],
+    },
+    alerts: [],
+    purposes: ['經皮內視鏡進行胃造廔管初次置放或到期管路替換。'],
+    prePrepChecklist: [
+      '向病人解釋檢查目的及過程，填寫「經皮內視鏡胃造廔管替換術自費手術同意書」和「上消化道泛內視鏡檢查同意書」（[[b:林敬斌醫師可能會排手術室，則需手術同意書、會診麻醉科、手術病人部位及程序辨識單、更換手術衣]]）。',
+      '[[y:禁食 6–8 小時]]。',
+      '[[b:準備用物：AR 包 1 個、大棉棒 5 包、Y 紗 2 包 (4×4)、大紗 (4×4) 5 包、無菌手套 M 號 2 包、L 號 2 包]]。',
+      '接上 IV、準備 O2 桶。',
+    ],
+    postCare: [
+      '當天不須特別換藥，除非傷口滲血、滲液嚴重，並使用 Y 紗。',
+      '務必區分「第一次手術置放（[[b:E-Adult-113]]）」與「到期更換管路（[[b:T-Adult-178]]）」之不同衛教單張與術後灌食時程（詳見上方切換卡）。',
+    ],
+    pegGuide: {
+      initial: {
+        title: '第一次手術置放胃造廔管',
+        eduCode: 'E-Adult-113',
+        eduTitle: '經皮內視鏡胃造口手術前後照護須知',
+        steps: [
+          { day: '手術當天', detail: 'NPO' },
+          { day: '手術後第一天', detail: 'NPO' },
+          {
+            day: '手術後第二天',
+            detail:
+              '5% Glucose 50cc 灌食視 2 小時後消化情形 → 5% Glucose 100cc 灌食視 2 小時後消化情形 → 5% Glucose 200cc 灌食視 2 小時後消化情形；若消化狀況良好，之後則可以進行每 4 小時灌食牛奶。',
+          },
+          { day: '手術後第三天', detail: '若消化狀況良好，則依據灌食時間進行灌食。' },
+        ],
+      },
+      replacement: {
+        title: '到期更換 PEG 管路',
+        eduCode: 'T-Adult-178',
+        eduTitle: '經皮內視鏡胃造口灌食須知',
+        steps: [
+          { day: '手術當天', detail: 'NPO' },
+          { day: '手術後第一天', detail: '若放置過程無特殊狀況，則依據灌食時間進行灌食。' },
+        ],
+      },
+    },
+    fhirMappingHint: { category: 'endoscopy', keywords: ['PEG', 'gastrostomy'] },
+  },
+  {
+    id: 'eus',
+    number: 18,
+    group: 'common',
+    category: 'endoscopy',
+    nameZh: '電子式內視鏡超音波',
+    nameEn: 'Electronic Endoscopic Ultrasonography',
+    abbr: 'EUS',
+    manualPage: 49,
+    searchAliases: ['內視鏡超音波', '抗凝血劑', '不需換手術衣', 'midatin', 'buscopan', 'fentanyl', '管2', '柏油便'],
+    summary: {
+      npo: ['術前 NPO 6–8 小時', '術後通常至少 NPO 4 小時（依醫囑）'],
+      preLabs: ['依醫囑停用抗凝血劑藥物'],
+      ivLine: [
+        '依醫囑接上靜脈點滴注射（不需換手術衣）',
+        '帶藥：Midatin 1Amp、Buscopan 1Amp',
+        '帶藥：※(管2) Fentanyl 100mcg/2ml 1Amp（帶電腦單）',
+      ],
+      postBedrest: [
+        '推床返室',
+        '坐起前先詢問有無頭暈',
+        '觀察意識變化、腹痛與解柏油便',
+      ],
+      locationExt: ['內視鏡室（推床與滑板）'],
+    },
+    alerts: [],
+    purposes: [
+      '以內視鏡經口從食道、胃腸道深入體內，或經肛門進入大腸直腸等中空器官，檢查消化道腫塊或觀察附近器官（胰臟、膽道、淋巴結等），亦可同時進行穿刺採樣、切片、細針抽吸或注入藥物治療腫瘤。',
+    ],
+    prePrepChecklist: [
+      '安排檢查時間。',
+      '向病人解釋檢查目的及過程並填[[y:電子式內視鏡超音波同意書]]。',
+      '[[y:NPO 6–8 小時]]。',
+      '依醫囑[[r:停用抗凝血劑藥物]]。',
+      '病人排空膀胱（[[y:不需換手術衣]]）、依醫囑接上靜脈點滴注射。',
+      '帶檢查電腦單、填寫轉送交班單。',
+      '依醫囑指示帶藥：[[y:Midatin 1Amp、Buscopan 1Amp]]、[[r:※(管 2)Fentanyl 100mcg/2ml inj 1Amp（帶電腦單）]]。',
+      '備[[y:推床及滑板各一個、氧氣筒、氧氣鼻導管]]。',
+    ],
+    postCare: [
+      '以推床推病人回病房，並依醫囑決定 NPO 時間（[[b:通常至少 NPO 四小時]]）。',
+      '病人要坐起來時，必須詢問有無頭暈情形，如有應先躺下休息至恢復為止。',
+      '注意病人意識變化與觀察有無[[r:腹痛、解柏油便]]。',
+    ],
+    fhirMappingHint: { category: 'endoscopy', keywords: ['EUS', 'endoscopic ultrasound'] },
+  },
+  {
+    id: 'ptc-ptcd',
+    number: 19,
+    group: 'common',
+    category: 'interventional',
+    nameZh: '經皮穿肝膽道攝影術／引流',
+    nameEn: 'Percutaneous Transhepatic Cholangiography / Drainage',
+    abbr: 'PTC / PTCD',
+    manualPage: 50,
+    searchAliases: [
+      '膽道引流',
+      '左手',
+      '延長線',
+      '綠夾',
+      '何錄滄',
+      'urografin',
+      'prednisolone',
+      'demerol',
+      'atropine',
+      '膽汁性腹膜炎',
+      '氣胸',
+    ],
+    summary: {
+      npo: ['術前 NPO 6–8 小時', 'PTC 術後禁食臥床 6 小時', 'PTCD 術後禁食臥床 24 小時'],
+      preLabs: ['BT、PTT、PT data'],
+      ivLine: ['左手 On IC ＋延長線', '術後 Keep IV line'],
+      postBedrest: [
+        'PTC：禁食及絕對臥床 6 小時',
+        'PTCD：禁食及絕對臥床 24 小時、維持引流管通暢',
+        '觀察發燒、膽血症、膽汁性腹膜炎、氣胸、內出血、低血壓',
+      ],
+      locationExt: ['檢查室（帶病歷綠夾）'],
+    },
+    alerts: [],
+    purposes: [
+      '阻塞性與非阻塞性黃疸的鑑別。',
+      '檢查膽道內有無結石、腫瘤、狹窄。',
+      '針對嚴重阻塞性黃疸或膽道感染、手術風險高之病人做膽道減壓引流。',
+      '對末期或不能切除腫瘤之癌症病人，做內引流改善症狀。',
+    ],
+    prePrepChecklist: [
+      '安排檢查時間。',
+      '向病人解釋檢查目的及過程並填寫同意書。',
+      '換手術衣。',
+      '[[y:NPO 6–8 小時]]。',
+      '須有 [[y:BT、PTT、PT 的 data]]。',
+      '[[r:左手 On IC ＋延長線]]，帶病歷（綠夾）、電腦檢查單、同意書、轉送交班單。',
+    ],
+    postCare: [
+      '【PTC】[[r:禁食及絕對臥床 6 hrs]]、依醫囑 check BP 時間、Keep IV line、觀察有無合併症、視情況依醫囑給抗生素。',
+      '【PTCD】[[r:禁食及絕對臥床 24 hrs]]、依醫囑 check BP 時間、Keep IV line、觀察有無合併症、[[y:維持引流管通暢]]。',
+      '※ 密切觀察合併症：[[r:發燒、膽血症、膽汁性腹膜炎、氣胸、內出血、突發性低血壓]]。',
+    ],
+    specialNotes: [
+      '※ GS 何錄滄醫師放置常加開藥物：Urografin 2Amp、Prednisolone 2Amp、Demerol 1Amp、Atropine 1Amp，提供參考。',
+    ],
+    fhirMappingHint: { category: 'interventional', keywords: ['PTC', 'PTCD'] },
+  },
+  {
+    id: 'bone-scan',
+    number: 20,
+    group: 'common',
+    category: 'imaging',
+    nameZh: '骨骼掃描',
+    nameEn: 'Bone Scan',
+    abbr: 'Bone Scan',
+    manualPage: 51,
+    searchAliases: ['核醫科', 'b1', '2000', '同位素', '懷孕', '小便', '金屬'],
+    summary: {
+      npo: ['不需禁食'],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: ['於核醫科 B1 靜脈注射同位素'],
+      postBedrest: [
+        '注射後 2–3 小時內飲水 2000 c.c. 以上',
+        '掃描前排空膀胱並卸下金屬物品',
+        '掃描約 25 分鐘期間絕對不能動',
+      ],
+      locationExt: ['核醫科 B1（同意書在 B1F 簽署）'],
+    },
+    alerts: [],
+    principle:
+      '利用放射性同位素類似骨質的成份獲取骨掃描以評價骨骼疾病：利用 99m Tc-Methylene Diphosphonate，正常肋骨和脊柱體會攝取，而病理病因顯現高定點比正常骨更多攝取活性。',
+    purposes: [
+      '癌症骨頭轉移及骨骼病變之追蹤偵測。',
+      '診斷壓力性骨折、關節性疾病。',
+      '診斷骨骼缺血性壞死、骨髓炎、畸形性骨炎（Paget 氏病）。',
+      '追蹤癌症治療後的效果。',
+    ],
+    prePrepChecklist: [
+      '確定檢查時間。',
+      '帶電腦單及病人至核醫科 B1（[[b:同意書在 B1F 簽署]]）。',
+      '不需禁食。',
+    ],
+    procedureSteps: [
+      '於核醫科 B1 先靜脈注射 20–25 mCi 的 Tc-Methylene Diphosphonate。',
+      '注射後先回病房，2–3 小時後再帶病人至核醫科進行掃描。',
+      '告知病人注射藥物後 2–3 小時內，[[y:需飲水 2000 c.c. 以上]]，掃描影像才會清晰。',
+      '掃描前，請病人將小便解乾淨，且將含有金屬的衣服及飾品卸下，以免影響準確度。',
+      '掃描期間提醒病人[[y:絕對不能動，掃描時間大約 25 分鐘]]。',
+    ],
+    postCare: ['掃描完成後無特殊限制，注意多喝水促同位素排出。'],
+    contraindications: ['[[r:有懷孕或可能懷孕者不宜做此項檢查]]。'],
+    fhirMappingHint: { category: 'imaging', keywords: ['bone scan', 'nuclear medicine'] },
+  },
+  {
+    id: 'cvp',
+    number: 21,
+    group: 'common',
+    category: 'lines_tests',
+    nameZh: '中心靜脈導管',
+    nameEn: 'Central Venous Catheter / Pressure',
+    abbr: 'CVP / CVC',
+    manualPage: 51,
+    searchAliases: ['cvc', '2% chg', 'xylocaine', 'cxr', '鼠蹊', 'tegaderm', 'tagaderm', 'q7d', 'ar包', 'cvp包'],
+    summary: {
+      npo: ['不需 NPO'],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: ['F/U CXR 醫師確認位置正確無誤才可滴注（鼠蹊免照）'],
+      postBedrest: [
+        '施打當日請使用紗布吸附滲血／分泌物',
+        '日常換藥：紗布每天換（QD）、Tegaderm 每 7 天換（Q7D）',
+        '滲血或滲濕須立即更換',
+      ],
+      locationExt: ['床邊置放'],
+    },
+    alerts: [],
+    purposes: ['建立中心靜脈通路以利輸液、高張或血管收縮藥給藥及中心靜脈壓監測。'],
+    prePrepChecklist: [
+      '向病人解釋檢查目的及過程並填寫同意書。',
+      '準備用物：[[y:2% CHG]]、大棉棒、2% Xylocaine、5cc 空針、10cc 空針、21 號針頭、治巾或 CVP 包、無菌手套、CVP 穿刺包一組、AR 包、N/S 20ml×3 瓶、無菌紗布數塊、縫線。',
+    ],
+    postCare: [
+      '予傷口換藥後紗布覆蓋，觀察有無滲血。',
+      '[[y:F/U CXR]]（[[b:施打在鼠蹊部位不需照 X 光]]），[[r:醫師囑 CVP 位置正確無誤後才可以滴注點滴]]。',
+      '[[y:CVP Care QD，若使用紗布則需每天更換，若為 Tegaderm 則 Q7D]]，但滲血、滲濕則須立即更換；[[y:施打當日請使用紗布]]，以利吸附血液或分泌物。',
+    ],
+    fhirMappingHint: { category: 'lines_tests', keywords: ['CVP', 'CVC', 'central venous'] },
+  },
+  {
+    id: 'double-lumen',
+    number: 22,
+    group: 'common',
+    category: 'lines_tests',
+    nameZh: '雙腔洗腎導管',
+    nameEn: 'Double Lumen Hemodialysis Catheter',
+    abbr: 'Double lumen / D/L',
+    manualPage: 52,
+    searchAliases: ['洗腎導管', '封管', 'heparin', '1:1', '0.1cc', 'cxr', '鼠蹊', 'tegaderm', 'tagaderm', '洗腎室'],
+    summary: {
+      npo: ['不需 NPO'],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: [
+        '無洗腎時以 Heparin：N/S = 1:1 封管',
+        '充填量為導管標示容量＋0.1cc',
+        'F/U CXR 確認無誤方可使用（鼠蹊免照）',
+      ],
+      postBedrest: [
+        '紗布每天換（QD）、Tegaderm 每 7 天換（Q7D）',
+        '滲血或滲濕立即更換',
+        '當天第一班洗腎由洗腎室協助 D/L care',
+      ],
+      locationExt: ['床邊置放'],
+    },
+    alerts: [],
+    purposes: [
+      '當病人腎臟無法排泄體內多餘水份及廢物而需血液透析，又無永久性血管通路時，放置暫時性血管通路（頸靜脈、鎖骨下靜脈、股靜脈）以進行血液透析治療。',
+    ],
+    prePrepChecklist: [
+      '向病人解釋檢查目的及過程並填寫同意書。',
+      '準備用物：[[y:2% CHG]]、大棉棒、2% Xylocaine、5cc 空針、10cc 空針、21 號針頭、治巾或 CVP 包、無菌手套、D/L 穿刺包一組、AR 包、N/S 20ml×3 瓶、無菌紗布數塊、縫線、3cc 空針×2、Heparin。',
+    ],
+    postCare: [
+      '雙腔導管內無洗腎時需進行封管：[[y:先將 Heparin（抗凝劑）以生理食鹽水 1:1 稀釋，導管內抗凝劑充填量為導管上標示之容量加 0.1cc]]。',
+      '予傷口換藥後，紗布或 Tegaderm 覆蓋，觀察有無滲血。',
+      '導管開口以 IV Lock 蓋旋緊後，以紗布包裹外露之管路、紙膠固定。',
+      '[[y:F/U CXR]]（[[b:施打在鼠蹊部位不需照 X 光]]），[[r:醫師囑 D/L 位置正確無誤後才可以使用]]。',
+      '[[y:D/L Care QD，若使用紗布則需每天更換，若為 Tegaderm 則 Q7D]]，但滲血、滲濕則須立即更換。',
+      '若病人當天為第一班洗腎，若當天須進行 D/L care，洗腎室會協助。',
+    ],
+    fhirMappingHint: { category: 'lines_tests', keywords: ['double lumen', 'hemodialysis catheter'] },
+  },
+  {
+    id: 'pcnd',
+    number: 23,
+    group: 'common',
+    category: 'lines_tests',
+    nameZh: '經皮穿腎引流術',
+    nameEn: 'Percutaneous Nephrostomy Drainage',
+    abbr: 'PCND',
+    manualPage: 52,
+    searchAliases: ['nephostomy', '腎引流', '20#', '不高於腎臟', '2500', '3000', '凝血機能障礙'],
+    summary: {
+      npo: ['NPO 6–8 小時'],
+      preLabs: ['CBC/DC', 'PT/APTT', '一般生化、U/R'],
+      ivLine: ['On 20# IC Line（盡量）'],
+      postBedrest: [
+        '引流管勿高於腎臟位置',
+        '活動時勿牽扯引流管',
+        '鼓勵飲水約 2500–3000 ml',
+        '監測生命徵象並觀察置放處出血',
+      ],
+      locationExt: ['檢查室（排程）'],
+    },
+    alerts: [],
+    purposes: ['為泌尿道阻塞病變之暫時性尿路改道治療方法，由內視鏡經腹部造口進入腎盂置放引流管。'],
+    prePrepChecklist: [
+      '安排檢查時間。',
+      '醫師向病人解釋檢查目的及過程並填寫[[y:經皮穿腎引流術檢查同意書]]。',
+      '[[y:NPO 6–8 小時]]。',
+      '檢驗室檢查：[[y:CBC/DC、PT/APTT、一般生化、U/R]]。',
+      '換手術衣，檢查前排空膀胱、[[y:On 20# IC Line（盡量）]]。',
+      '帶電腦檢查單、填寫轉送交班單。',
+    ],
+    postCare: [
+      '監測病人生命徵象並注意引流管置放處有無出血之現象。',
+      '紀錄引流液的量、顏色、性狀、味道。',
+      '衛教活動時勿牽扯到引流管，[[r:引流管勿高於腎臟的位置]]。',
+      '鼓勵病人多喝水，約 2500–3000 ml。',
+    ],
+    contraindications: ['[[r:凝血機能障礙的病人最好不要執行此檢查]]。'],
+    fhirMappingHint: { category: 'lines_tests', keywords: ['PCND', 'nephrostomy'] },
+  },
+  {
+    id: 'icg-test',
+    number: 24,
+    group: 'common',
+    category: 'lines_tests',
+    nameZh: '循血綠試驗',
+    nameEn: 'Indocyanine Green Test',
+    abbr: 'ICG Test',
+    manualPage: 53,
+    searchAliases: [
+      'diagnogreen',
+      '自費',
+      '45kg',
+      '2vial',
+      '32210',
+      'blank',
+      '大夜班',
+      '0.4ml',
+      '0.1ml',
+      '蝴蝶針',
+      '15分鐘',
+      '30秒',
+      '手圈',
+      '請抽此手',
+      'bilirubin',
+      '10%',
+    ],
+    summary: {
+      npo: ['檢查前一天 12MN 後暫停 IV Fluid 及 Feeding', '告知 NPO'],
+      preLabs: [
+        '確認 Bilirubin ≦ 3 mg/dl（大於 3 不宜）',
+        '大夜班先抽 10ml Blank 確認無溶血（電聯檢驗科 32210）',
+      ],
+      ivLine: [
+        '彈性佳較粗血管放置 22# 蝴蝶針（+0.4ml）或 22# IC（+0.1ml）',
+        '體重 >45kg 需 ICG 2 vial（自費）',
+        '30 秒內注射完畢',
+      ],
+      postBedrest: [
+        '注射後 15 分鐘由檢驗科於對側手抽血（30 秒內）',
+        '正常參考值 Reference range ＜ 10%',
+        '拔針加壓止血，無其他限制可進食',
+      ],
+      locationExt: ['病房施打 → 檢驗科抽血（分機 32210）'],
+    },
+    alerts: [],
+    purposes: [
+      'Diagnogreen (ICG) 靜脈注射後迅速與白蛋白結合分布於血漿中，只經由肝臟代謝及膽管排泄，不經腸道屬於肝膽道循環，非常適合做為肝臟功能檢查之色素化合物。',
+    ],
+    prePrepChecklist: [
+      '檢查前一天 12MN 後暫停 IV Fluid 及 Feeding 給予，並告 NPO。',
+      '確認禁忌：[[r:發燒、對碘化物／Penicillin／Sulfa drug（磺胺類）過敏者不宜；Bilirubin > 3 mg/dl 時不宜]]。',
+      '備物：ICG 藥物（目前病人自費，[[y:>45kg 需 ICG 2 vial]]）、10ml 空針×2、5ml 空針×2、2.5ml 空針×2、1ml 空針×1、黃色血清管×4（註明 ICG 前、後）、手圈（寫上「請抽此手」）、計時器、ICG 檢驗單印 2 張（註明 ICG 前、後）、22 號蝴蝶針×1（或 22 號 cath）。',
+    ],
+    procedureSteps: [
+      '[[b:大夜班]]：先在病人一手抽出 10ml 血液作為 Blank，將血液打入[[b:兩管]]黃色血清管中，在病人標籤上註明 [[y:ICG 前]]，連同檢驗單×1 送至檢驗科；打電話至檢驗科（32210）請檢驗科人員先驗是否溶血，待檢驗科通知無溶血後才可進行。',
+      '[[b:白班開始執行]]：請病人先排空膀胱後，再秤體重。',
+      '將 ICG 1 vial（25mg/vial）＋ 5ml Diswater 完全溶解（[[y:注意：Diswater 每瓶 10ml，ICG 稀釋 5ml/vial]]），並以 10ml 及 1ml 空針抽出所需劑量（[[r:BW × 0.1 ＋ 針頭管徑量]]；[[b:22 號蝴蝶針為 0.4ml、22 號周邊靜脈留置針為 0.1ml]]）。',
+      '選擇有彈性且較直、較粗的血管放置蝴蝶針或周邊靜脈針，確認無 loss，再打入抽好劑量之 ICG 藥物，且在 [[y:30 秒內注射完畢]]（可使用蝴蝶針接 2.5ml 空針，ON 上後反抽測回血確認無 loss）。',
+      '注射完畢後壓計時器設定 [[y:15 分鐘]]，在對側手戴上手圈標示「請抽此手」，帶病人、剩餘之 ICG Vial（貼病人標籤）、檢驗單、兩管黃色血清管（貼標籤並標示「ICG 後」）至檢驗科；ICG 注射後 15 分鐘由檢驗科人員從[[r:對側手臂（戴手圈的手）]]抽出 10ml 血液（30 秒內完成）。',
+      '[[b:檢驗單註明內容：包含病人體重、在病房抽＿＿手、請抽＿＿手、施打時間＿＿點＿＿分]]。',
+    ],
+    postCare: ['拔除針頭並加壓止血，若無其他檢查或禁食之限制，則可以進食。'],
+    specialNotes: ['[[y:Reference range（正常參考值）：＜ 10%]]。'],
+    fhirMappingHint: { category: 'lines_tests', keywords: ['ICG', 'indocyanine green'] },
+  },
+]), ...([
+  {
+    id: 'ct-guided-biopsy',
+    number: 1,
+    group: 'other',
+    category: 'other',
+    nameZh: '胸部電腦斷層定位切片',
+    nameEn: 'CT-guided Biopsy',
+    abbr: 'CT-guided Biopsy',
+    manualPage: 55,
+    searchAliases: ['胸部切片', '2公斤', '2kg', '砂袋', '眼洞', '平躺4小時', 'o2', '3l/min', 'monitor'],
+    summary: {
+      npo: ['術前 NPO 6–8 小時', '術後禁食 4 小時'],
+      preLabs: ['CBC/DC、Na、K、AST、ALT、BUN、Cre', 'PT、APTT', 'F/U CXR、EKG、肺功能檢查'],
+      ivLine: ['接上點滴輸液'],
+      postBedrest: [
+        '平躺 4 小時、禁食 4 小時',
+        '氧氣鼻導管 3 L/min＋生理監視器 4 小時（V/S Q1H×4）',
+        'SBP < 100 mmHg 或 HR > 100 次/分立即通知醫師',
+        '隔日依醫囑 F/U CXR',
+      ],
+      locationExt: ['電腦斷層室（醫影部）'],
+    },
+    alerts: [],
+    purposes: ['利用電腦斷層定位輔助，在局部麻醉情形下，以組織切片針進行胸腔（或腹、背部）病灶穿刺切片。'],
+    prePrepChecklist: [
+      '解釋及填妥[[y:電腦斷層導引組織切片檢查／經皮膿瘍引流術同意書]]。',
+      '抽血檢驗：[[y:CBC/DC、Na、K、AST、ALT、BUN、Cre、PT、APTT]]。',
+      'F/U CXR、E.K.G.、肺功能檢查。',
+      '[[y:NPO 6–8 小時]]。',
+      '更換手術衣並接上點滴輸液。',
+      '備推床、[[y:砂袋 2 公斤、眼洞、氧氣筒、氧氣鼻導管、電腦單 CT Guide Biopsy（醫影部）]]，送至電腦斷層室執行。',
+    ],
+    postCare: [
+      '依醫囑協助病人[[y:平躺四小時、禁食 4 小時]]。',
+      '使用[[y:氧氣鼻導管 3 L/min 及生理監視器使用 4 小時]]，每 1 小時量一次生命徵象共 4 小時。',
+      '[[r:假如收縮壓小於 100 mmHg 或心跳大於 100 次/分，立即通知醫師]]。',
+      '隔日 F/U CXR（依醫師醫囑為主）。',
+    ],
+    fhirMappingHint: { category: 'other', keywords: ['CT-guided biopsy'] },
+  },
+  {
+    id: 'pft',
+    number: 2,
+    group: 'other',
+    category: 'other',
+    nameZh: '肺功能試驗',
+    nameEn: 'Pulmonary Function Tests',
+    abbr: 'PFT',
+    manualPage: 55,
+    searchAliases: ['肺功能', '支氣管擴張劑', '24hrs', '12hrs', '6hrs', '抽煙', 'bleomycin', 'mtx'],
+    summary: {
+      npo: ['不用 NPO', '不可抽煙、勿過度活動'],
+      preLabs: ['停用支氣管擴張劑：長效 >24h／短效 >12h／吸入 >6h'],
+      ivLine: ['不需特別管路'],
+      postBedrest: ['觀察有無呼吸困難加重或支氣管痙攣', '恢復原停用之支氣管擴張劑'],
+      locationExt: ['肺功能檢查室'],
+    },
+    alerts: [],
+    purposes: [
+      '鑑別診斷。',
+      '病況嚴重程度之衡量、病程追蹤。',
+      '特殊治療之效果衡量及肺部併發症預防（Bleomycin、M.T.X.、全身放射線治療等）。',
+      '全身性疾病侵犯肺臟之評估。',
+    ],
+    prePrepChecklist: [
+      '安排檢查時間。',
+      '向病人解釋檢查目的和過程並由醫師開立電腦檢查單。',
+      '在測試前（依醫囑）需停用：[[r:長效型支氣管擴張劑 ＞24 hrs、短效型支氣管擴張劑 ＞12 hrs、吸入性支氣管擴張劑 ＞6 hrs]]，以能測得基本的肺功能結果。',
+      '不宜過度活動，疲憊會影響肺功能檢查結果。',
+      '不可抽煙。',
+      '不用 NPO。',
+    ],
+    postCare: [
+      '做完後觀察病人有無呼吸困難加重或支氣管痙攣。',
+      '停用的支氣管擴張劑應開始給予，讓病人休息。',
+    ],
+    fhirMappingHint: { category: 'other', keywords: ['PFT', 'pulmonary function'] },
+  },
+  {
+    id: 'bronchoscopy',
+    number: 3,
+    group: 'other',
+    category: 'other',
+    nameZh: '支氣管鏡',
+    nameEn: 'Bronchoscopy',
+    abbr: 'Bronchoscopy',
+    manualPage: 56,
+    searchAliases: ['氣管鏡', 'n15', '33550', '作嘔反射', '假牙', '2小時', '軟質飲食', '50ml空針', 'cd碗'],
+    summary: {
+      npo: ['術前 NPO 4 小時以上', '術後 2 小時或作嘔反射恢復後才可進食'],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: ['氧氣設備備用'],
+      postBedrest: [
+        '進食前先喝少許開水確認無嗆到',
+        '觀察血痰、咽喉痛、咳嗽或呼吸困難',
+        '飲食採軟質飲食；切片視情況追蹤 CXR',
+      ],
+      locationExt: ['N15 支氣管鏡室（分機 33550）', '亦可於病房床邊執行'],
+    },
+    alerts: [],
+    purposes: [
+      '協助診斷：胸部 X 光之不明異常部位（腫塊、肺塌陷、持續性肺炎、支氣管內腔擴張/狹窄/變形/腫瘤/阻塞/分泌物及出血）、診斷肺癌分期、鑑別肺部空洞/膿瘍等。',
+      '治療方面：清除阻塞氣道的異物或分泌物、切除或施以電燒灼法於氣管內腔的良性腫瘤。',
+    ],
+    prePrepChecklist: [
+      '醫師開立醫囑後，安排檢查時間（N15 支氣管鏡室：33550）。',
+      '填寫[[y:支氣管內視鏡檢查同意書]]。',
+      '[[y:檢查前 NPO 4 小時以上]]。',
+      '氧氣設備備用。',
+      '請病人取下活動假牙。',
+    ],
+    postCare: [
+      '告訴病人[[y:兩個鐘頭後或作嘔反射恢復、麻醉消失後才可以進食]]以免嗆到（進食前先喝少許開水，若無嗆到情形再進食，間隔時間太短易嗆到）。',
+      '觀察病人有無血痰、咽喉疼痛、咳嗽、呼吸困難之情形。',
+      '如有接受切片檢查者，術後可能會有短暫少量的血痰或咳血，屬正常現象。',
+      '醫師將視情況於切片後再次追蹤 CXR。',
+      '應多向家屬及病人解釋在檢查後兩天內，若痰中帶血可能是因做檢查之故。',
+      '飲食應採軟質飲食，以減少咽喉之不適。',
+    ],
+    specialNotes: [
+      '※ [[y:若於病房執行，協助備物給支氣管鏡室人員：50ml 空針×2、N/S 500ml（沖洗用）、CD 碗×1]]。',
+    ],
+    fhirMappingHint: { category: 'other', keywords: ['bronchoscopy'] },
+  },
+  {
+    id: 'cath',
+    number: 4,
+    group: 'other',
+    category: 'other',
+    nameZh: '心導管攝影檢查',
+    nameEn: 'Cardiac Catheterization',
+    abbr: 'CATH',
+    manualPage: 57,
+    searchAliases: [
+      '心導管',
+      '核醫5樓',
+      '反穿',
+      '鈕扣',
+      '2kg',
+      '3kg',
+      '砂袋',
+      '足背pulse',
+      '慣用手',
+      'valsava',
+      'valsalva',
+      'atropine',
+      'ck-mb',
+      '血糖',
+    ],
+    summary: {
+      npo: ['術前 NPO 6–8 小時', '返室無不適可喝水，半小時無嘔吐即可進食'],
+      preLabs: [
+        'PT、PTT、CBC、Platelet',
+        'BUN、Cr、Na、K、Glu、AST、ALT、TG、Chol',
+        '糖尿病病史者送檢前驗血糖（寫在檢查單）',
+        '需有 EKG、X-ray 報告',
+      ],
+      ivLine: ['以慣用手優先打上點滴 Keep line', '反穿有鈕扣手術衣'],
+      postBedrest: [
+        '平躺休息＆加壓止血 6 小時（不可抬頭或彎膝）',
+        'BP／PR：Q15分×4 → Q30分×4 → Q1h×2',
+        '足背 pulse Q1h×4 次',
+        '小心 Valsalva syndrome（BP↓、HR↓）',
+      ],
+      locationExt: ['心導管室（核醫 5 樓，由醫師聯絡）'],
+    },
+    alerts: [],
+    purposes: ['診斷左右心臟疾病、冠狀動脈檢查，藉由治療性導管治療冠狀動脈阻塞及修補。'],
+    prePrepChecklist: [
+      '進行心導管檢查相關注意事項之衛教指導（心導管檢查介紹與心導管術後之居家照護）。',
+      '簽署[[y:心導管檢查及治療同意書、NPO 6–8 小時]]。',
+      '依醫囑抽血：PT、PTT、CBC、Platelet、BUN、Cr.、Na、K、Glu、AST、ALT、TG、Chol；[[y:有糖尿病病史者，送 CATH 檢查前要驗血糖，並將報告寫在檢查單]]。',
+      '需有 EKG、X-ray 之報告。',
+      '量身高、體重、更換手術衣（[[y:反穿]]，[[b:借手術衣有鈕扣的]]）。',
+      '檢查前依醫囑打上點滴，[[y:以慣用手優先]]，維持管路通暢。',
+      '檢查前排空膀胱，必要時請予留置導尿管或帶尿壺。',
+      '去除活動性假牙、金飾、手錶、身上髮夾等。',
+      '[[y:測量雙腳足背 pulse 強度並作 mark]]，若有異常請告知醫師（由手做則不需）。',
+      '若病人腎功能差需使用自費顯影劑，須簽署自費同意書（不須帶藥給導管室）。',
+    ],
+    carryItems: [
+      '攜帶 [[y:2kg 及 3kg 砂袋各一個]]、填寫轉送交班單、[[y:病人貼紙一大張]]。',
+      '使用推床（含滑板）、枕頭、棉被、點滴需接在手上。',
+    ],
+    postCare: [
+      '監測生命徵象 [[y:BP、PR Q15分×4次、Q30分×4次、Q1h×2次；足背 pulse Q1h×4次]]。',
+      '[[r:加壓止血 6 小時]]，並注意有無出血及感染徵象；加壓止血 6 小時後予換藥，並[[y:請醫師聽雜音]]。',
+      '檢查受檢肢體末梢動脈搏及觀察受檢肢體溫度、顏色、有無發紺。',
+      '[[r:平躺臥床休息 6 小時，不可抬頭或將膝蓋彎曲]]；衛教病人及家屬未臥床平躺將造成大量出血之危險性。',
+      '檢查後若無不適，回到病房即可開始喝水，半小時後如無嘔吐現象則可進食；若有嘔吐現象應觀察 2 小時之後才可再喝水或進食。',
+      '請在床上使用便盆或尿壺，注意保暖、維持體溫。',
+      '依醫囑追蹤血液 CK、CK-MB 是否持續升高（通常 6 小時抽一次，直到數值過高峰期）。',
+      '依醫囑作心電圖檢查。',
+      '若病人有放人工血管支架，依醫囑給予抗凝劑應注意生命徵象變化與用藥衛教。',
+      '加壓止血時，注意避免引發 [[r:Valsalva syndrome 的 BP↓、HR↓]]，發生時立即請醫師處置（依醫囑立即給予 N/S challenge、Atropine 1Amp IV push 藥物）。',
+    ],
+    fhirMappingHint: { category: 'other', keywords: ['cardiac catheterization', 'CATH'] },
+  },
+  {
+    id: 'ppm-icd',
+    number: 5,
+    group: 'other',
+    category: 'other',
+    nameZh: '裝置永久性心律調節器及植入式心律去顫器',
+    nameEn: 'Permanent Pacemaker & Implantable Cardioverter-Defibrillator',
+    abbr: 'PPM / ICD',
+    manualPage: 58,
+    searchAliases: [
+      '心律調節器',
+      '去顫器',
+      '核醫5樓',
+      '反穿',
+      '鈕扣',
+      '1kg',
+      '不可抬高',
+      '1-2個月',
+      'vvi',
+      'vvir',
+      'aai',
+      'aair',
+      'ddd',
+      'dddr',
+    ],
+    summary: {
+      npo: ['手術前 NPO 4 小時（局麻手術）'],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: [
+        'On IC 於要放 PPM／ICD 那側的手（常為左手，非慣用且無 AV shunt）',
+        '反穿有鈕扣手術衣',
+      ],
+      postBedrest: [
+        '術後依醫囑照 CXR 確認位置＋做 12 導程 EKG',
+        '裝置側手臂 1–2 個月不可抬高',
+        '傷口腫可壓 1kg 砂袋；紅熱可冰敷',
+      ],
+      locationExt: ['心導管室（核醫 5 樓）'],
+    },
+    alerts: [],
+    purposes: ['臨床上針對長期持續脈搏過緩症狀，用以改善症狀或預防猝死之治療。'],
+    prePrepChecklist: [
+      '簽署[[y:永久性心律調節器同意書]]，為局麻手術，[[y:手術前 NPO 4 小時]]。',
+      '量身高、體重、更換手術衣（[[y:反穿]]，[[b:借手術衣有鈕扣的]]）。',
+      '檢查前 [[r:On IC 於要放 PPM 或 ICD 那側的手]]（通常為左手：非慣用手及沒有 AV shunt 的手），接點滴 keep line 維持管路通暢。',
+      '檢查前排空膀胱，必要時請予留置導尿管或帶尿壺。',
+      '去除活動性假牙、金飾、手錶、身上髮夾等。',
+    ],
+    carryItems: [
+      '填寫轉送交班單。',
+      '攜帶 [[y:1kg 砂袋一個、病人貼紙一大張]]。',
+      '使用推床（含滑板）、枕頭、棉被、點滴需接在手上。',
+    ],
+    postCare: [
+      '術後返室，依醫囑[[y:照 X 光確認位置，做十二導程 EKG]]。',
+      '注意傷口腫脹情形，腫可加壓 1 公斤砂袋，有紅及發熱可給予傷口冰敷。',
+      '給予預防性抗生素。',
+      '衛教病人「裝置心臟節律器之注意事項」。',
+      '[[r:病人裝置 PPM 或 ICD 的手 1–2 個月不可抬高]]，若意識混亂可給予單手約束。',
+    ],
+    specialNotes: [
+      '可於檢查報告中查詢病人 PPM 或 ICD 模式及機器啟動心跳範圍（如：60–120 次/分）：',
+      '• VVI：心室導線，固定速率型 ｜ VVIR：心室導線，可變速率型',
+      '• AAI：心房導線，固定速率型 ｜ AAIR：心房導線，可變速率型',
+      '• DDD：雙房室導線，固定速率型 ｜ DDDR：雙房室導線，可變速率型',
+    ],
+    fhirMappingHint: { category: 'other', keywords: ['PPM', 'ICD', 'pacemaker'] },
+  },
+  {
+    id: 'lumbar-puncture',
+    number: 6,
+    group: 'other',
+    category: 'other',
+    nameZh: '腰椎穿刺',
+    nameEn: 'Lumbar Puncture',
+    abbr: 'LP',
+    manualPage: 59,
+    searchAliases: ['腰穿', 'csf', '腦脊髓液', '蝦米狀', '測壓管', '6-13', '20mmhg', '平躺6小時', '不墊枕頭', '綠蓋'],
+    summary: {
+      npo: ['不需 NPO', '術後鼓勵大量攝取液體（限水病人除外）'],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: ['不需特別管路'],
+      postBedrest: [
+        '平躺 6 小時、頭不可墊枕頭',
+        '平躺進食與使用便器',
+        '正常腦壓 6–13 mmHg（>20 mmHg 異常）',
+        '觀察穿刺後頭痛',
+      ],
+      locationExt: ['床邊執行（側臥蝦米狀）'],
+    },
+    alerts: [],
+    purposes: [
+      '診斷神經系統疾病：檢測腦脊髓液（CSF）內蛋白質、葡萄糖、細菌培養等，或注入藥物治療、注入顯影劑協助診斷。',
+      '腰椎穿刺連接測壓管，可測腦脊髓液壓力。',
+    ],
+    prePrepChecklist: [
+      '向病人及其家屬解釋整個過程及應注意事項，並簽署同意書。',
+      '請病人排空膀胱後協助擺位：床頭搖平，彎腰側臥、兩腿膝蓋彎曲盡量靠近腹部、下巴抵住胸前、[[y:雙手抱膝如蝦米狀]]。',
+      '用物準備：2% CHG、大棉棒、2% Xylocaine、5cc 空針、21 號針頭、治巾、無菌手套、腰椎穿刺針、拋棄式測壓管 1 包、3-way、無菌紗布數塊、[[y:綠蓋 15cc 無菌採檢管 8–10 管]]。',
+      '檢查中醫師會使用拋棄式測壓管測量前壓及後壓：[[y:正常壓力為 6–13 mmHg，壓力大於 20 mmHg 時則為異常]]。',
+    ],
+    postCare: [
+      '醫師拔針後，以紗布按壓穿刺部位，並以膠布密閉式固定之，觀察穿刺部位有無異常。',
+      '協助病人[[r:平躺 6 小時，頭不可墊枕頭]]，協助病人平躺進食及使用便器。',
+      '注意觀察病人生命徵象。',
+      '鼓勵病人大量攝取液體（限水病人除外）以預防穿刺後頭痛（通常發生於兩邊額頭及後枕部；如有頭痛應延長平躺時間，或給予止痛劑及大量點滴補充）。',
+      '清理使用後物品；記錄穿刺時間、病人反應、腦脊髓液顏色、性質、壓力、生命徵象、平躺至何時；試管貼上標籤後送出檢體。',
+    ],
+    fhirMappingHint: { category: 'other', keywords: ['lumbar puncture', 'CSF'] },
+  },
+  {
+    id: 'bone-marrow',
+    number: 7,
+    group: 'other',
+    category: 'other',
+    nameZh: '骨髓穿刺',
+    nameEn: 'Bone Marrow Aspiration & Biopsy',
+    abbr: 'Bone Marrow',
+    manualPage: 59,
+    searchAliases: ['骨穿', '骨髓切片', '骨髓穿刺針', '福馬林', '載玻片', 'heparin', '平躺2小時', '造血'],
+    summary: {
+      npo: ['不需 NPO'],
+      preLabs: ['無特別指定（依醫囑）'],
+      ivLine: ['不需特別管路'],
+      postBedrest: ['穿刺後平躺休息約 2 小時', '將傷口局部加壓止血'],
+      locationExt: ['床邊執行'],
+    },
+    alerts: [],
+    purposes: ['協助醫師自胸骨、腸骨脊或脛骨處抽取骨髓液，了解骨髓造血機能，以確定診斷、做為治療方向之參考依據。'],
+    prePrepChecklist: [
+      '向病人及其家屬解釋整個過程及應注意事項，並簽署同意書。',
+      '請病人排空膀胱後協助病人準備姿位：將床頭搖平，請病人彎腰側臥，兩腿膝蓋彎曲，盡量靠近腹部，下巴抵住胸前，[[y:雙手抱膝如蝦米狀]]。',
+      '用物準備：2% CHG、大棉棒、2% Xylocaine、5cc 空針、21 號針頭、治巾、無菌手套、[[y:骨髓穿刺針（骨髓切片針、骨髓穿刺針各一）]]、Heparin（視需要，預防檢體凝固）、載玻片數片、無菌紗布數塊、福馬林 1 小瓶。',
+    ],
+    postCare: ['穿刺之後，需[[y:平躺休息約 2 小時]]，以將傷口局部加壓止血。'],
+    fhirMappingHint: { category: 'other', keywords: ['bone marrow'] },
+  },
+])];
+    const QUIZ_BANK = [
+  // ================= npo_prep =================
+  {
+    id: 'q-npo-1',
+    topic: 'npo_prep',
+    type: 'single',
+    procedureId: 'ct',
+    question: '病人安排「腹部電腦斷層（CT）」或「需注射顯影劑之 CT」，檢查前至少需 NPO 幾小時？',
+    options: ['不用 NPO', '至少 4 小時', '6–8 小時', '前晚 12MN 開始'],
+    correctIndexes: [1],
+    explanation:
+      'CT 不打顯影劑可免 NPO，但「腹部電腦斷層」及「要使用顯影劑」皆須 NPO 至少 4 小時。',
+  },
+  {
+    id: 'q-npo-2',
+    topic: 'npo_prep',
+    type: 'single',
+    procedureId: 'esd',
+    question: '病人接受「內視鏡黏膜下剝離術（ESD）」後，術後禁食原則為何？',
+    options: [
+      '術後 1 小時喝水沒嗆到即可進食',
+      '術後禁食 4 小時',
+      '術後禁食 6 小時',
+      '術後一律 NPO 到隔天，由主治醫師查房後確認是否可進食',
+    ],
+    correctIndexes: [3],
+    explanation:
+      'ESD 術後出血與穿孔風險高，常規一律 NPO 到隔天，由主治醫師查房後確認是否可進食。',
+  },
+  {
+    id: 'q-npo-3',
+    topic: 'npo_prep',
+    type: 'single',
+    procedureId: 'pft',
+    question: '執行「肺功能試驗（PFT）」前，依醫囑停用支氣管擴張劑的時間下列何者正確？',
+    options: [
+      '長效 >24hrs、短效 >12hrs、吸入性 >6hrs',
+      '長效 >12hrs、短效 >6hrs、吸入性 >4hrs',
+      '所有支氣管擴張劑統一停用 24hrs',
+      '不需停藥，但須 NPO 6–8 小時',
+    ],
+    correctIndexes: [0],
+    explanation:
+      'PFT 不用 NPO，但測試前依醫囑須停用：長效型 >24hrs、短效型 >12hrs、吸入性 >6hrs，且不可抽煙。',
+  },
+  {
+    id: 'q-npo-4',
+    topic: 'npo_prep',
+    type: 'single',
+    procedureId: 'capsule-enteroscopy',
+    question: '關於「膠囊內視鏡（Capsule Enteroscopy）」檢查前禁食與檢查後進食規定，何者正確？',
+    options: [
+      '檢查前 NPO（含水）6–8 小時；吞下膠囊後 2 小時可喝清澈流質、5 小時後可吃清淡軟質',
+      '檢查前可喝水；吞下膠囊後須 NPO 12 小時直到移機',
+      '吞下膠囊後 2 小時可喝西瓜汁、葡萄汁補充糖分',
+      '檢查前不需清腸，僅需 NPO 4 小時',
+    ],
+    correctIndexes: [0],
+    explanation:
+      '膠囊內視鏡前一天需清腸、檢查前 NPO（含水）6–8 小時；吞下後 2 小時可飲清澈流質（勿喝深色如西瓜汁、葡萄汁），5 小時後可吃清淡軟質食物。',
+  },
+  {
+    id: 'q-npo-5',
+    topic: 'npo_prep',
+    type: 'single',
+    procedureId: 'lgi',
+    question: '「下腸胃道攝影（LGI）」前晚 12MN 開始 NPO 後，病人詢問「連白開水都不能喝嗎？」正確衛教為何？',
+    options: [
+      '完全不可喝水，連漱口都不行',
+      '可喝大量水至檢查完畢，以利排便至解水便',
+      '僅能喝 50ml 溫水吞藥',
+      '改成喝清流質果汁',
+    ],
+    correctIndexes: [1],
+    explanation:
+      'LGI 前晚 7pm 喝 >500ml 水、9pm 服 Magvac/Gascon/Dulcolax，前晚 12MN NPO 但「可喝大量水至檢查完畢」，排便至解水便。',
+  },
+  {
+    id: 'q-npo-6',
+    topic: 'npo_prep',
+    type: 'single',
+    procedureId: 'egd',
+    question: '病人疑似有「幽門狹窄」即將接受胃鏡檢查，飲食準備應從檢查前多久開始採流質飲食？',
+    options: ['檢查前 6–8 小時', '檢查前一天晚餐即可', '檢查前 24–48 小時', '不需調整飲食'],
+    correctIndexes: [2],
+    explanation:
+      '一般胃鏡前一天晚餐採流質飲食；若可能有幽門狹窄病人，則應從檢查前 24–48 hrs 即攝取流質飲食，檢查前 NPO 6–8 小時。',
+  },
+  {
+    id: 'q-npo-7',
+    topic: 'npo_prep',
+    type: 'multi',
+    procedureId: 'bone-scan',
+    question: '【多選】下列哪些檢查在單位常規中「原則上不需禁食（不用 NPO）」？',
+    options: ['骨骼掃描（Bone Scan）', '肺功能試驗（PFT）', '腹部超音波（Abd echo）', '腰椎穿刺（LP）'],
+    correctIndexes: [0, 1, 3],
+    explanation:
+      '骨骼掃描、肺功能試驗、腰椎穿刺均不需 NPO；腹部超音波則須 NPO 6–8 小時。',
+  },
+
+  // ================= iv_meds =================
+  {
+    id: 'q-iv-1',
+    topic: 'iv_meds',
+    type: 'single',
+    procedureId: 'ct',
+    question: '比較 CT 與 MRI 的靜脈留置針（IC）常規規格，下列配對何者正確？',
+    options: [
+      'CT：On 20# IC ／ MRI：On 22# IC 即可',
+      'CT：On 22# IC ／ MRI：On 20# IC',
+      '兩者皆須 On 18# IC',
+      '兩者皆不需留置針，由檢查室現場施打',
+    ],
+    correctIndexes: [0],
+    explanation: 'CT 顯影劑注射壓力較高須 On 20# IC；MRI 則 On 22# IC 即可。',
+  },
+  {
+    id: 'q-iv-2',
+    topic: 'iv_meds',
+    type: 'multi',
+    procedureId: 'rfa',
+    question: '【多選】下列哪些檢查／處置特別規範「點滴要打在左手＋延長線」？',
+    options: [
+      '射頻腫瘤燒灼術（RFA）',
+      '經皮穿肝膽道攝影／引流（PTC/PTCD）',
+      '心導管攝影檢查（CATH）',
+      '腹部超音波（Abd echo）',
+    ],
+    correctIndexes: [0, 1],
+    explanation:
+      'RFA（肝臟穿刺多在右側）與 PTC/PTCD 均規範點滴打在左手＋延長線；CATH 則以「慣用手優先」。',
+  },
+  {
+    id: 'q-iv-3',
+    topic: 'iv_meds',
+    type: 'single',
+    procedureId: 'ppm-icd',
+    question: '病人將接受「裝置永久性心律調節器（PPM）或 ICD」，術前 On IC 部位與手術衣穿法何者正確？',
+    options: [
+      '打在要放 PPM/ICD 那側的手（通常為左手），手術衣反穿（借有鈕扣的）',
+      '打在健側（慣用手），手術衣正穿',
+      '打在雙手皆可，不需換手術衣',
+      '打在足背靜脈，手術衣反穿',
+    ],
+    correctIndexes: [0],
+    explanation:
+      'PPM/ICD 須 On IC 於「要放 PPM 或 ICD 那側的手（通常為左手，非慣用且無 AV shunt）」以便術中靜脈顯影定位，且手術衣須「反穿有鈕扣的」。',
+  },
+  {
+    id: 'q-iv-4',
+    topic: 'iv_meds',
+    type: 'single',
+    procedureId: 'ercp',
+    question: 'ERCP 術前依醫囑帶藥時，關於 Urografin 1 vial 的規定何者正確？',
+    options: [
+      '須與 Buscopan、Midatin、Fentanyl 一併帶去',
+      '不須帶藥（僅帶 Buscopan、Midatin、管2 Fentanyl 與醫囑單）',
+      '須於病房先 IV push 完再送檢查',
+      '由病人自費至藥局領取後口服',
+    ],
+    correctIndexes: [1],
+    explanation:
+      'ERCP 帶藥為 Buscopan 1Amp、Midatin 1Amp、※(管 2)Fentanyl 100mcg/2ml inj 1Amp（帶醫囑單），而 Urografin 1vial 註明「不須帶藥」。',
+  },
+  {
+    id: 'q-iv-5',
+    topic: 'iv_meds',
+    type: 'single',
+    procedureId: 'eus',
+    question: '「電子式內視鏡超音波（EUS）」術前準備中，哪一項敘述正確？',
+    options: [
+      '不需換手術衣，但須依醫囑停用抗凝血劑藥物',
+      '須反穿有鈕扣手術衣並剃雉腹股溝',
+      '不需帶任何鎮靜或止痛藥物',
+      '術後完全不需禁食',
+    ],
+    correctIndexes: [0],
+    explanation:
+      'EUS 明確標註病人排空膀胱「不需換手術衣」，並依醫囑停用抗凝血劑、帶 Midatin/Buscopan/Fentanyl，術後通常至少 NPO 4 小時。',
+  },
+  {
+    id: 'q-iv-6',
+    topic: 'iv_meds',
+    type: 'single',
+    procedureId: 'tace',
+    question: '病人接受「肝動脈血管化學栓塞術（TACE）」，關於化療藥物 Pharmorubicin 與術前止痛針流程何者正確？',
+    options: [
+      '護理師一律主動電話催促化療室，送檢前不用先打止痛針',
+      '化療調配室配完會直接送回病房（非緊急不須電聯）；送檢前在病房先施打 Demerol 50mg 1Amp IM STAT',
+      '由家屬持處方箋自行至化療室領取',
+      '送檢前先施打 Atropine 1Amp IVP',
+    ],
+    correctIndexes: [1],
+    explanation:
+      '醫師 Key Pharmorubicin 化療單後，化療調配室完成會直接送回病房（除非緊急送 TACE 才主動聯絡）；送檢查前在病房先打 Demerol (50mg) 1Amp IM STAT。',
+  },
+  {
+    id: 'q-iv-7',
+    topic: 'iv_meds',
+    type: 'single',
+    procedureId: 'rfa',
+    question: '幫病人準備「射頻腫瘤燒灼術（RFA）」備物時，下列哪項組合完全正確？',
+    options: [
+      '剃雉大腿中段、1kg＋2kg 砂袋、一大袋冰塊（食道 RFA 免冰塊）、Midatin 1Amp＋管2 Fentanyl',
+      '剃雉雙側鼠蹊部、2kg＋3kg 砂袋、反穿手術衣',
+      '不需剃雉、只帶 1kg 砂袋、免帶冰塊',
+      '帶 Buscopan 1Amp 與 Urografin 1vial',
+    ],
+    correctIndexes: [0],
+    explanation:
+      'RFA 需正穿手術衣、剃雉大腿中段（貼電極片）、帶 1kg+2kg 砂袋、一大袋冰塊（食道 RFA 免帶）、Midatin 1Amp 及 ※(管2)Fentanyl。',
+  },
+
+  // ================= post_care =================
+  {
+    id: 'q-post-1',
+    topic: 'post_care',
+    type: 'single',
+    procedureId: 'liver-biopsy',
+    question: '「肝臟切片檢查（Liver Biopsy）」後，病人體位、砂袋重量與學理 V/S 監測頻率何者正確？',
+    options: [
+      '平躺 6 小時、2kg 砂袋；Q1H×6 次',
+      '右側臥 6 小時、1kg 砂袋；15分×4 → 30分×4 → 1小時×2 → 2小時×2（共 9 小時）',
+      '左側臥 4 小時、2kg 砂袋；Q2H×3 次',
+      '右側臥 2 小時、不需砂袋；Q15分×4 次即可',
+    ],
+    correctIndexes: [1],
+    explanation:
+      '肝臟切片備 1kg 砂袋、術後右側臥壓迫 6 小時（24 小時內盡量臥床）；學理監測為 15m×4 (1Hr) → 30m×4 (2Hr) → 1h×2 (2Hr) → 2h×2 (4Hr) 共 9 小時。',
+  },
+  {
+    id: 'q-post-2',
+    topic: 'post_care',
+    type: 'single',
+    procedureId: 'tace',
+    question: 'TACE 術後病人使用「自費止血棉」時，腹股溝傷口加壓時間與一般砂袋加壓時間有何不同？',
+    options: [
+      '一般砂袋 6 小時；自費止血棉壓 3 小時（詳見轉送交班單）',
+      '一般砂袋 24 小時；自費止血棉 12 小時',
+      '兩者皆壓 6 小時沒有差別',
+      '使用自費止血棉後可立即下床走動',
+    ],
+    correctIndexes: [0],
+    explanation:
+      'TACE 絕對臥床 6 小時、一般 2kg 砂袋加壓右側腹股溝 6 小時，若使用自費止血棉則壓 3 小時（以轉送交班單註明為準），並保持右腿平直勿彎曲。',
+  },
+  {
+    id: 'q-post-3',
+    topic: 'post_care',
+    type: 'single',
+    procedureId: 'ptc-ptcd',
+    question: '比較 PTC（攝影）與 PTCD（留置引流）術後「禁食及絕對臥床」時間，下列何者正確？',
+    options: [
+      'PTC 6 小時；PTCD 24 小時',
+      'PTC 4 小時；PTCD 6 小時',
+      'PTC 12 小時；PTCD 12 小時',
+      '兩者皆 6 小時',
+    ],
+    correctIndexes: [0],
+    explanation: '手冊規定 PTC 術後禁食及絕對臥床 6 hrs；PTCD 則須禁食及絕對臥床 24 hrs 並維持引流管通暢。',
+  },
+  {
+    id: 'q-post-4',
+    topic: 'post_care',
+    type: 'single',
+    procedureId: 'lumbar-puncture',
+    question: '病人完成「腰椎穿刺（LP）」返床後，下列哪一項護理措施最關鍵且正確？',
+    options: [
+      '協助平躺 6 小時且頭不可墊枕頭，鼓勵大量攝取液體（限水者除外）以預防穿刺後頭痛',
+      '協助半坐臥 45 度以降低顱內壓',
+      '平躺 2 小時並嚴格限水 1000ml/天',
+      '加壓 2kg 砂袋於腰部 6 小時',
+    ],
+    correctIndexes: [0],
+    explanation:
+      'LP 術後須平躺 6 小時、頭不可墊枕頭，並鼓勵非限水病人大量喝水以預防穿刺後頭痛。',
+  },
+  {
+    id: 'q-post-5',
+    topic: 'post_care',
+    type: 'single',
+    procedureId: 'ct-guided-biopsy',
+    question: '「胸部電腦斷層定位切片（CT-guided Biopsy）」術後監測，出現下列哪種生命徵象應立即通知醫師？',
+    options: [
+      '收縮壓 < 100 mmHg 或心跳 > 100 次/分',
+      '收縮壓 < 120 mmHg 或心跳 > 80 次/分',
+      '體溫 37.3°C',
+      '呼吸 16 次/分',
+    ],
+    correctIndexes: [0],
+    explanation:
+      '胸部 CT 導引切片術後平躺禁食 4 小時、O2 3L/min＋生理監視器 4 小時（Q1H×4），若 SBP < 100 mmHg 或 HR > 100 次/分須立即通知醫師。',
+  },
+  {
+    id: 'q-post-6',
+    topic: 'post_care',
+    type: 'single',
+    procedureId: 'cath',
+    question: '心導管（CATH）術後加壓止血時，病人突然出現血壓下降、心跳變慢（Valsalva syndrome），醫囑常見緊急處置藥物為何？',
+    options: [
+      'N/S challenge、Atropine 1Amp IV push',
+      'Lasix 1Amp IV push',
+      'Midatin 1Amp IVD',
+      'Heparin 5000U IV push',
+    ],
+    correctIndexes: [0],
+    explanation:
+      '心導管加壓止血若引發 Valsalva syndrome（BP↓、HR↓），立即請醫師處置，依醫囑常見給予 N/S challenge 及 Atropine 1Amp IV push。',
+  },
+  {
+    id: 'q-post-7',
+    topic: 'post_care',
+    type: 'single',
+    procedureId: 'ppm-icd',
+    question: '病人剛裝置完永久性心律調節器（PPM）或 ICD，患側手臂多久內不可抬高？',
+    options: ['24 小時', '1 週', '1–2 個月', '半年'],
+    correctIndexes: [2],
+    explanation: '裝置 PPM 或 ICD 之患側手 1–2 個月不可抬高，避免導線移位；若意識混亂可予單手約束。',
+  },
+
+  // ================= special_rules =================
+  {
+    id: 'q-spec-1',
+    topic: 'special_rules',
+    type: 'single',
+    procedureId: 'icg-test',
+    question: '【實務情境】一位 60 kg 病人做「循血綠試驗（ICG Test）」，使用「22 號蝴蝶針」施打，應準備幾 vial 藥物及抽取多少 ml？',
+    options: [
+      '2 vial；應抽 6.4 ml（60×0.1 + 0.4）',
+      '1 vial；應抽 6.1 ml（60×0.1 + 0.1）',
+      '2 vial；應抽 6.0 ml（不加管徑量）',
+      '1 vial；應抽 5.0 ml',
+    ],
+    correctIndexes: [0],
+    explanation:
+      '體重 >45 kg 需備 2 vial（每 vial 以 5ml Diswater 稀釋）；劑量公式為 BW×0.1 + 針頭管徑量（22# 蝴蝶針為 0.4ml、22# 留置針為 0.1ml），故 60×0.1 + 0.4 = 6.4 ml，且須 30 秒內打完、15 分鐘對側抽血。',
+  },
+  {
+    id: 'q-spec-2',
+    topic: 'special_rules',
+    type: 'single',
+    procedureId: 'paracentesis',
+    question: '腹腔穿刺送檢「Fluid Cytology plus cell block（檢驗代碼 15018）」使用藍蓋 50ml 無菌管，抗凝劑與檢體的正確配比為何？',
+    options: [
+      '5 c.c. Sodium citrate + 45 c.c. 檢體（1:9）',
+      '1.5 c.c. Sodium citrate + 13.5 c.c. 檢體',
+      '10 c.c. Heparin + 40 c.c. 檢體',
+      '不需加任何抗凝劑',
+    ],
+    correctIndexes: [0],
+    explanation:
+      '體液 Cytology 抗凝劑：檢體比例為 1:9；50ml 無菌管（代碼 15018）應加 5 c.c. Sodium citrate + 45 c.c. 檢體（15ml 管則為 1.5 c.c. + 13.5 c.c.）。',
+  },
+  {
+    id: 'q-spec-3',
+    topic: 'special_rules',
+    type: 'single',
+    procedureId: 'peg',
+    question: '關於 PEG 術後衛教單張與進食／灌食開始時機，「第一次手術置放」與「到期更換管路」的差別何者正確？',
+    options: [
+      '初次置放（E-Adult-113）術後當天與第 1 天皆 NPO，第 2 天由 5% Glucose 漸進試灌；到期置換（T-Adult-178）術後第 1 天無異常即可依灌食時間灌食',
+      '兩者皆使用 E-Adult-113，術後當天即可開始灌牛奶',
+      '到期置換比初次置放需多 NPO 兩天',
+      '初次置放術後第 1 天即可直接每 4 小時灌食牛奶',
+    ],
+    correctIndexes: [0],
+    explanation:
+      'PEG 務必分清兩套衛教：初次置放（E-Adult-113）Day0/Day1 NPO → Day2 以 5% Glucose 50/100/200cc 漸進測試；置換（T-Adult-178）Day0 NPO → Day1 無特殊狀況即可灌食。',
+  },
+  {
+    id: 'q-spec-4',
+    topic: 'special_rules',
+    type: 'single',
+    procedureId: 'double-lumen',
+    question: '「雙腔洗腎導管（Double lumen）」在無洗腎時如何封管，以及施打於哪個部位不需照 CXR？',
+    options: [
+      'Heparin 與 N/S 1:1 稀釋，充填量為導管標示容量＋0.1cc；施打在鼠蹊部位不需照 X 光',
+      '原液 Heparin 充填至標示容量即可；所有部位皆須照 CXR',
+      '純 N/S 10cc 沖洗封管；鎖骨下不需照 CXR',
+      'Heparin 與 N/S 1:9 稀釋；頸靜脈不需照 CXR',
+    ],
+    correctIndexes: [0],
+    explanation:
+      'Double lumen 無洗腎時以 Heparin:N/S 1:1 稀釋，充填量為「導管標示容量 + 0.1cc」；CVP 與 D/L 施打在鼠蹊部位均不需照 CXR。',
+  },
+  {
+    id: 'q-spec-5',
+    topic: 'special_rules',
+    type: 'single',
+    procedureId: 'bone-scan',
+    question: '病人安排核醫科 B1「骨骼掃描（Bone Scan）」，注射放射性同位素後 2–3 小時內最重要的護理指導為何？',
+    options: [
+      '需飲水 2000 c.c. 以上，且掃描前須將小便解乾淨、卸下金屬物品',
+      '嚴格 NPO 禁水直到掃描結束',
+      '掃描前必須憋尿讓膀胱脹滿',
+      '須右側臥加壓 1kg 砂袋',
+    ],
+    correctIndexes: [0],
+    explanation:
+      '骨骼掃描注射後 2–3 小時內須飲水 2000 c.c. 以上使影像清晰，掃描前排空膀胱並卸下金屬物品，掃描約 25 分鐘期間絕對不能動。',
+  },
+  {
+    id: 'q-spec-6',
+    topic: 'special_rules',
+    type: 'single',
+    procedureId: 'icg-test',
+    question: '關於「循血綠試驗（ICG Test）」的抽血分工與禁忌條件，下列何者錯誤？',
+    options: [
+      '大夜班先抽 10ml Blank 並電聯檢驗科（32210）確認無溶血',
+      'Bilirubin > 3 mg/dl 或對碘化物／Penicillin／磺胺類過敏者不宜',
+      'ICG 注射後 15 分鐘須於「同一側」手臂抽血以減少扎針',
+      '正常參考值（Reference range）為 ＜ 10%',
+    ],
+    correctIndexes: [2],
+    explanation:
+      'ICG 注射完畢須在「對側手」戴上手圈標示「請抽此手」，注射後 15 分鐘由檢驗科於對側手臂抽血，不可抽同側以免藥物殘留導致數值失真！',
+  },
+  {
+    id: 'q-spec-7',
+    topic: 'special_rules',
+    type: 'single',
+    procedureId: 'cvp',
+    question: 'CVP 或 Double lumen 傷口換藥照護原則，下列何者正確？',
+    options: [
+      '施打當日建議使用紗布吸附滲液；之後紗布每天換（QD），Tegaderm 每 7 天換（Q7D），滲血滲濕立即換',
+      '施打當日即貼 Tegaderm 且 14 天不需更換',
+      '紗布每 3 天換一次即可',
+      '無論何種敷料皆每週更換一次',
+    ],
+    correctIndexes: [0],
+    explanation:
+      'CVP 施打當日用紗布利於吸附血液或分泌物；日常照護紗布每天更換（QD）、Tegaderm 則 Q7D，但只要滲血或滲濕須立即更換。',
+  },
+  {
+    id: 'q-spec-8',
+    topic: 'special_rules',
+    type: 'single',
+    procedureId: 'pcnd',
+    question: '「經皮穿腎引流術（PCND）」術後照護衛教，下列何者正確？',
+    options: [
+      '引流管勿高於腎臟位置，並鼓勵多喝水約 2500–3000 ml',
+      '引流管可掛高於床緣以利觀察流速',
+      '為減少引流量，術後須嚴格限水',
+      '凝血機能障礙者可優先執行此檢查',
+    ],
+    correctIndexes: [0],
+    explanation:
+      'PCND 術後活動勿牽扯管路、引流管勿高於腎臟位置以防逆流感染，並鼓勵飲水約 2500–3000 ml；凝血障礙為禁忌。',
+  },
+];
+
+    const CATEGORIES = [
+      { id: 'all', label: '全部 (31)' },
+      { id: 'pinned', label: '已釘選' },
+      { id: 'endoscopy', label: '內視鏡' },
+      { id: 'imaging', label: '影像核醫' },
+      { id: 'interventional', label: '侵入處置' },
+      { id: 'lines_tests', label: '管路功能' },
+      { id: 'other', label: '他科檢查' }
+    ];
+    const CAT_LABELS = {
+      endoscopy: '內視鏡',
+      imaging: '影像核醫',
+      interventional: '侵入處置',
+      lines_tests: '管路功能',
+      other: '他科檢查'
+    };
+    const HOT_CHIPS = ['管2', '砂袋', '20#', '清腸', '左手', 'ICG', 'PEG', '反穿'];
+    const MATRIX_FILTERS = [
+      { id: 'all', label: '全部 (31)' },
+      { id: 'sandbag', label: '需砂袋/加壓' },
+      { id: 'ctrl2', label: '帶管2藥(Fentanyl)' },
+      { id: 'iv_spec', label: '指定 IV 號數/部位' },
+      { id: 'bowel_prep', label: '需清腸' },
+      { id: 'no_npo', label: '原則免 NPO' }
+    ];
+    const QUIZ_TOPICS = {
+      npo_prep: { title: 'NPO、清腸與停藥', subtitle: '禁食時數、清腸時程與術前停藥', badge: '術前準備' },
+      iv_meds: { title: 'IV 規格、帶藥與備物', subtitle: '留置針號數/部位、管2藥品與手術衣', badge: '備物帶藥' },
+      post_care: { title: '砂袋、平躺與術後監測', subtitle: '加壓時間、體位限制、V/S 頻率與進食', badge: '術後照護' },
+      special_rules: { title: '檢體、ICG、PEG 與院內規範', subtitle: '抗凝比例、ICG 劑量、PEG 分流與分機', badge: '高頻易忘' }
+    };
+
+    const STORAGE_KEY = 'n8_nurse_guide_prefs_v1';
+    function loadPrefs() {
+      const fallback = {
+        darkMode: false,
+        fontSize: 'normal',
+        pinnedIds: ['icg-test', 'paracentesis', 'peg', 'tace'],
+        wrongQuestionIds: [],
+        quizStats: { totalAnswered: 0, totalCorrect: 0 },
+        savedChecklists: {}
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const p = JSON.parse(raw);
+        return {
+          darkMode: !!p.darkMode,
+          fontSize: p.fontSize === 'large' ? 'large' : 'normal',
+          pinnedIds: Array.isArray(p.pinnedIds) ? p.pinnedIds : fallback.pinnedIds,
+          wrongQuestionIds: Array.isArray(p.wrongQuestionIds) ? p.wrongQuestionIds : [],
+          quizStats: {
+            totalAnswered: p.quizStats && p.quizStats.totalAnswered ? p.quizStats.totalAnswered : 0,
+            totalCorrect: p.quizStats && p.quizStats.totalCorrect ? p.quizStats.totalCorrect : 0
+          },
+          savedChecklists: p.savedChecklists && typeof p.savedChecklists === 'object' ? p.savedChecklists : {}
+        };
+      } catch {
+        return fallback;
+      }
+    }
+    function savePrefs() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.prefs)); } catch {}
+    }
+
+    const state = {
+      prefs: loadPrefs(),
+      tab: 'lookup',
+      selectedProcId: null,
+      query: '',
+      category: 'all',
+      pegMode: 'initial',
+      showPurpose: false,
+      matrixFilter: 'all',
+      quizStage: 'lobby',
+      quizTitle: '',
+      quizQuestions: [],
+      quizIdx: 0,
+      quizSelected: [],
+      quizSubmitted: false,
+      quizHistory: []
+    };
+
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function stripMarkers(str) {
+      return String(str == null ? '' : str).replace(/\[\[([rby]):([^\]]+)\]\]/g, '$2');
+    }
+
+    function renderRich(str) {
+      const s = String(str == null ? '' : str);
+      const regex = /\[\[([rby]):([^\]]+)\]\]/g;
+      let out = '';
+      let last = 0;
+      let m;
+      while ((m = regex.exec(s)) !== null) {
+        if (m.index > last) out += esc(s.slice(last, m.index));
+        out += `<mark class="hl-${m[1]}">${esc(m[2])}</mark>`;
+        last = m.index + m[0].length;
+      }
+      if (last < s.length) out += esc(s.slice(last));
+      return out;
+    }
+
+    function countDone(procId) {
+      const map = state.prefs.savedChecklists[procId];
+      if (!map) return 0;
+      return Object.values(map).filter(Boolean).length;
+    }
+
+    function totalCheckable(proc) {
+      return proc.prePrepChecklist.length + (proc.patientPrep ? proc.patientPrep.length : 0) + (proc.carryItems ? proc.carryItems.length : 0);
+    }
+
+    function activeChecklistCount() {
+      return Object.keys(state.prefs.savedChecklists).filter((id) => countDone(id) > 0).length;
+    }
+
+    function applyHeaderPrefs() {
+      document.documentElement.classList.toggle('dark', state.prefs.darkMode);
+      document.documentElement.dataset.fontSize = state.prefs.fontSize;
+      const fontBtn = document.getElementById('btn-font');
+      fontBtn.textContent = state.prefs.fontSize === 'large' ? '大字' : '標準';
+      fontBtn.classList.toggle('active', state.prefs.fontSize === 'large');
+
+      const themeBtn = document.getElementById('btn-theme');
+      themeBtn.innerHTML = state.prefs.darkMode
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+      const badge = document.getElementById('nav-wrong-badge');
+      const wc = state.prefs.wrongQuestionIds.length;
+      badge.textContent = String(wc);
+      badge.style.display = wc > 0 ? 'inline-flex' : 'none';
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === state.tab);
+      });
+    }
+
+    function togglePin(id) {
+      const idx = state.prefs.pinnedIds.indexOf(id);
+      if (idx >= 0) state.prefs.pinnedIds.splice(idx, 1);
+      else state.prefs.pinnedIds.unshift(id);
+      savePrefs();
+      render();
+    }
+
+    function toggleCheckItem(procId, key) {
+      const current = { ...(state.prefs.savedChecklists[procId] || {}) };
+      if (current[key]) delete current[key];
+      else current[key] = true;
+      if (Object.keys(current).length === 0) {
+        delete state.prefs.savedChecklists[procId];
+      } else {
+        state.prefs.savedChecklists[procId] = current;
+      }
+      savePrefs();
+      render();
+    }
+
+    function clearProcChecklist(procId) {
+      delete state.prefs.savedChecklists[procId];
+      savePrefs();
+      render();
+    }
+
+    function clearAllChecklists() {
+      state.prefs.savedChecklists = {};
+      savePrefs();
+      render();
+    }
+
+    function openProcedure(id) {
+      state.selectedProcId = id;
+      state.pegMode = 'initial';
+      state.showPurpose = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function searchProcedures() {
+      const q = state.query.trim().toLowerCase();
+      const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+      let list = PROCEDURES.filter((proc) => {
+        if (state.category === 'pinned' && !state.prefs.pinnedIds.includes(proc.id)) return false;
+        if (state.category !== 'all' && state.category !== 'pinned' && proc.category !== state.category) return false;
+        if (tokens.length === 0) return true;
+        const blob = stripMarkers([
+          proc.nameZh,
+          proc.nameEn,
+          proc.abbr || '',
+          ...(proc.searchAliases || []),
+          ...proc.summary.npo,
+          ...proc.summary.preLabs,
+          ...proc.summary.ivLine,
+          ...proc.summary.postBedrest,
+          ...proc.summary.locationExt,
+          ...proc.purposes,
+          ...proc.prePrepChecklist,
+          ...(proc.patientPrep || []),
+          ...(proc.carryItems || []),
+          ...(proc.procedureSteps || []),
+          ...proc.postCare,
+          ...(proc.specialNotes || []),
+          ...((proc.specimenGuide || []).map((s) => `${s.name} ${s.tube} ${s.volume} ${s.note || ''}`))
+        ].join(' ')).toLowerCase();
+        return tokens.every((t) => blob.includes(t));
+      });
+      if (!q && state.category === 'all') {
+        list = [...list].sort((a, b) => {
+          const ap = state.prefs.pinnedIds.includes(a.id) ? 0 : 1;
+          const bp = state.prefs.pinnedIds.includes(b.id) ? 0 : 1;
+          return ap - bp;
+        });
+      }
+      return list;
+    }
+
+    function matchesMatrix(proc, filter) {
+      if (filter === 'all') return true;
+      const blob = stripMarkers([
+        ...proc.summary.npo, ...proc.summary.ivLine, ...proc.summary.postBedrest,
+        ...proc.prePrepChecklist, ...(proc.carryItems || []), ...proc.postCare
+      ].join(' ')).toLowerCase();
+      const npoText = proc.summary.npo.join(' ');
+      if (filter === 'sandbag') return blob.includes('砂袋') || blob.includes('加壓止血');
+      if (filter === 'ctrl2') return blob.includes('fentanyl') || blob.includes('管 2');
+      if (filter === 'iv_spec') return blob.includes('20#') || blob.includes('22#') || blob.includes('左手') || blob.includes('慣用手') || blob.includes('那側的手');
+      if (filter === 'bowel_prep') return blob.includes('清腸') || blob.includes('magvac');
+      if (filter === 'no_npo') return npoText.includes('不需') || npoText.includes('不用') || npoText.includes('免 NPO');
+      return true;
+    }
+
+    function starSvg(filled) {
+      return `<svg width="17" height="17" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    }
+
+    function renderLookupResultsHtml() {
+      const list = searchProcedures();
+      const activeCnt = activeChecklistCount();
+
+      const hotHtml = !state.query
+        ? `<div class="chip-row">
+            <span class="hot-label">熱搜：</span>
+            ${HOT_CHIPS.map((c) => `<button type="button" class="hot-chip" data-hot="${esc(c)}">${esc(c)}</button>`).join('')}
+          </div>`
+        : '';
+
+      const catHtml = CATEGORIES.map((c) => {
+        const lbl = c.id === 'pinned' ? `已釘選 (${state.prefs.pinnedIds.length})` : c.label;
+        return `<button type="button" class="cat-chip ${state.category === c.id ? 'active' : ''}" data-cat="${c.id}">${esc(lbl)}</button>`;
+      }).join('');
+
+      const cardsHtml = list.length === 0
+        ? `<div class="card" style="text-align:center;padding:28px 16px">
+            <p style="margin:0;font-weight:700">找不到符合「${esc(state.query)}」的檢查項目</p>
+            <p style="margin:6px 0 14px;font-size:0.78rem;color:var(--text-soft)">試試輸入縮寫（如 EGD、RFA、ICG）、針號（20#）或切換回「全部」分類</p>
+            <button type="button" id="btn-reset-search" class="btn-primary" style="width:auto;padding:8px 18px;font-size:0.8rem">重設篩選</button>
+          </div>`
+        : list.map((proc) => {
+            const pinned = state.prefs.pinnedIds.includes(proc.id);
+            const done = countDone(proc.id);
+            const total = totalCheckable(proc);
+            return `
+              <article class="proc-card">
+                <div class="proc-card-body" data-open-proc="${esc(proc.id)}">
+                  <h2 class="proc-title">${esc(proc.nameZh)}</h2>
+                  ${done > 0 ? `<span class="progress-pill">備物中 ${done}/${total}</span>` : ''}
+                </div>
+                <button type="button" class="pin-btn ${pinned ? 'pinned' : ''}" data-pin="${esc(proc.id)}" aria-label="${pinned ? '取消釘選' : '釘選常用'}">
+                  ${starSvg(pinned)}
+                </button>
+                <span class="proc-chevron" aria-hidden="true">›</span>
+              </article>
+            `;
+          }).join('');
+
+      const rightMeta = activeCnt > 0
+        ? `<button type="button" id="btn-clear-all-check" class="clear-next-btn">↺ 清空全部暫存（${activeCnt} 項）</button>`
+        : (state.category === 'all' && !state.query && state.prefs.pinnedIds.length > 0 ? '<span>★ 已釘選項目置頂顯示</span>' : '');
+
+      return `
+        ${hotHtml}
+        <div class="chip-row">${catHtml}</div>
+        <div class="row-between meta-row">
+          <span>顯示 <strong style="color:var(--text)">${list.length}</strong> 項檢查</span>
+          ${rightMeta}
+        </div>
+        <div class="stack-sm">${cardsHtml}</div>
+        <footer class="disclaimer">
+          <div style="font-weight:800;color:var(--teal-text);margin-bottom:4px;font-size:0.8rem">
+            此網頁由鍾念蘋 護理師 製作
+          </div>
+          資料依據中山附醫 N8 肝膽腸胃科病房工作手冊（2025/05 版）第十章整理；實際作業仍以當次醫囑及院內最新護理部 SOP 為準。本工具採純離線運作，不儲存任何病人個資。
+        </footer>
+      `;
+    }
+
+    function renderLookup() {
+      return `
+        <div class="stack">
+          <div class="search-wrap">
+            <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input id="search-input" type="search" class="search-input" value="${esc(state.query)}" placeholder="搜尋檢查、縮寫或備物（如 20#、砂袋、管2、38317）" />
+            <button type="button" id="btn-clear-q" class="clear-btn" aria-label="清除" style="display:${state.query ? 'inline-flex' : 'none'}">✕</button>
+          </div>
+          <div id="lookup-results-area" class="stack">${renderLookupResultsHtml()}</div>
+        </div>
+      `;
+    }
+
+    function renderCheckItems(procId, items, prefix, isCarry) {
+      const saved = state.prefs.savedChecklists[procId] || {};
+      return items.map((text, idx) => {
+        const key = `${prefix}-${idx}`;
+        const done = !!saved[key];
+        const icon = done
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>';
+        return `<div role="checkbox" tabindex="0" aria-checked="${done}" class="check-row ${isCarry ? 'carry' : ''} ${done ? 'done' : ''}" data-check="${key}">
+          <span class="check-dot">${icon}</span>
+          <span class="check-text">${renderRich(text)}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function renderSummaryBlock(label, colorClass, lines) {
+      return `
+        <div class="summary-block">
+          <span class="summary-tag ${colorClass}">${esc(label)}</span>
+          <ul class="bullet-list">
+            ${lines.map((line) => `<li class="bullet-item"><span class="bullet-dot"></span><span class="bullet-text">${esc(line)}</span></li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderDetail(proc) {
+      const pinned = state.prefs.pinnedIds.includes(proc.id);
+      const total = totalCheckable(proc);
+      const done = countDone(proc.id);
+
+      let pegHtml = '';
+      if (proc.pegGuide) {
+        const isInit = state.pegMode === 'initial';
+        const active = isInit ? proc.pegGuide.initial : proc.pegGuide.replacement;
+        pegHtml = `
+          <section class="peg-box">
+            <div class="row-between" style="margin-bottom:10px">
+              <strong style="font-size:0.9rem;color:var(--teal-text)">PEG 術後衛教與灌食切換卡</strong>
+              <span class="unit-badge" style="border-radius:99px">避免看混</span>
+            </div>
+            <div class="peg-tabs">
+              <button type="button" class="peg-tab ${isInit ? 'active-initial' : ''}" data-peg="initial">
+                <strong>第一次置放</strong>
+                <span>${esc(proc.pegGuide.initial.eduCode)}</span>
+              </button>
+              <button type="button" class="peg-tab ${!isInit ? 'active-replace' : ''}" data-peg="replacement">
+                <strong>到期置換管路</strong>
+                <span>${esc(proc.pegGuide.replacement.eduCode)}</span>
+              </button>
+            </div>
+            <div class="peg-panel">
+              <div style="padding-bottom:8px;border-bottom:1px solid var(--border)">
+                <div style="font-size:0.86rem;font-weight:800">衛教單張：${esc(active.eduCode)}</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);margin-top:2px">${esc(active.eduTitle)}</div>
+              </div>
+              <div>
+                ${active.steps.map((s) => `
+                  <div class="peg-step">
+                    <span class="peg-day ${isInit ? 'initial' : 'replace'}">${esc(s.day)}</span>
+                    <div style="flex:1;min-width:0;font-size:0.92rem;line-height:1.6">${esc(s.detail)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      const specHtml = proc.specimenGuide && proc.specimenGuide.length
+        ? `<section class="card" style="border-color:var(--indigo-border)">
+            <div class="section-head"><h3 class="section-title" style="color:var(--indigo-text)">檢體收集與送檢規定</h3></div>
+            <div>
+              ${proc.specimenGuide.map((s) => `
+                <div class="spec-row">
+                  <div style="font-size:0.92rem;font-weight:800">${esc(s.name)}</div>
+                  <div class="tags-row" style="margin-top:6px">
+                    <span class="pill" style="background:var(--indigo-bg);color:var(--indigo-text)">${esc(s.tube)}</span>
+                    <span class="pill pill-muted">${esc(s.volume)}</span>
+                  </div>
+                  ${s.note ? `<div style="margin-top:4px;font-size:0.8rem;color:var(--text-soft)">${esc(s.note)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+            ${proc.specimenNotes ? `<div class="spec-note-box">${proc.specimenNotes.map((n) => `<div>${renderRich(n)}</div>`).join('')}</div>` : ''}
+          </section>`
+        : '';
+
+      const stepsHtml = proc.procedureSteps && proc.procedureSteps.length
+        ? `<section class="card">
+            <div class="section-head"><h3 class="section-title">執行步驟與要點</h3></div>
+            <ol class="num-list">
+              ${proc.procedureSteps.map((st, i) => `<li class="num-item"><span class="num-badge teal">${i + 1}</span><span class="num-text">${renderRich(st)}</span></li>`).join('')}
+            </ol>
+          </section>`
+        : '';
+
+      const contraHtml = proc.contraindications && proc.contraindications.length
+        ? `<section class="card" style="background:var(--danger-bg);border-color:var(--danger-border);color:var(--text)">
+            <div class="section-head"><h3 class="section-title" style="color:var(--danger-text)">禁忌症／注意事項</h3></div>
+            <div class="stack-sm" style="font-size:0.92rem;line-height:1.6">
+              ${proc.contraindications.map((c) => `<div>• ${renderRich(c)}</div>`).join('')}
+            </div>
+          </section>`
+        : '';
+
+      const notesHtml = proc.specialNotes && proc.specialNotes.length
+        ? `<section class="card" style="background:var(--warn-bg);border-color:var(--warn-border);color:var(--text)">
+            <div class="section-head"><h3 class="section-title" style="color:var(--warn-text)">其他注意事項與單位備註</h3></div>
+            <div class="stack-sm" style="font-size:0.92rem;line-height:1.6">
+              ${proc.specialNotes.map((n) => `<div>${renderRich(n)}</div>`).join('')}
+            </div>
+          </section>`
+        : '';
+
+      return `
+        <div class="stack">
+          <div class="detail-topbar">
+            <button type="button" id="btn-back" class="back-btn">← 返回</button>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="pill pill-muted">手冊 p.${proc.manualPage}</span>
+              <button type="button" class="detail-pin-btn ${pinned ? 'pinned' : ''}" data-pin="${esc(proc.id)}">
+                ${starSvg(pinned)} <span>${pinned ? '已釘選' : '釘選'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="tags-row">
+              <span class="pill pill-muted">${proc.group === 'common' ? `常見檢查 #${proc.number}` : `其他檢查 #${proc.number}`}</span>
+              <span class="pill pill-cat">${esc(CAT_LABELS[proc.category])}</span>
+            </div>
+            <h2 style="margin:6px 0 2px;font-size:1.25rem;font-weight:900">${esc(proc.nameZh)}</h2>
+            <p style="margin:0;font-size:0.78rem;color:var(--text-soft)">${esc(proc.nameEn)}${proc.abbr ? `（${esc(proc.abbr)}）` : ''}</p>
+          </div>
+
+          <section class="summary-card">
+            <h3 class="section-kicker">10 秒快看摘要</h3>
+            ${renderSummaryBlock('禁食 NPO', 'amber', proc.summary.npo)}
+            ${renderSummaryBlock('術前抽血／檢驗', 'indigo', proc.summary.preLabs)}
+            ${renderSummaryBlock('IV 管路／帶藥', 'rose', proc.summary.ivLine)}
+            ${renderSummaryBlock('術後平躺／加壓／監測', 'teal', proc.summary.postBedrest)}
+            ${renderSummaryBlock('檢查地點／分機', 'slate', proc.summary.locationExt)}
+          </section>
+
+          ${pegHtml}
+
+          <section class="card">
+            <div class="section-head">
+              <div style="display:flex;align-items:center;gap:6px">
+                <h3 class="section-title">檢查前準備</h3>
+                <span class="pill pill-muted">${done}/${total}</span>
+              </div>
+              ${done > 0 ? '<button type="button" id="btn-reset-check" class="clear-next-btn">↺ 清空（換下一位）</button>' : ''}
+            </div>
+            <p style="margin:0 0 10px;font-size:0.76rem;color:var(--text-soft)">
+              打勾會自動暫存於本機（不含個資），換下一位病人時按「清空」即可重置。
+            </p>
+            <div class="stack-sm">
+              ${renderCheckItems(proc.id, proc.prePrepChecklist, 'pre', false)}
+            </div>
+            ${proc.patientPrep && proc.patientPrep.length ? `
+              <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+                <div style="font-size:0.78rem;font-weight:800;color:var(--text-soft);margin-bottom:6px">病人準備</div>
+                <div class="stack-sm">${renderCheckItems(proc.id, proc.patientPrep, 'pat', false)}</div>
+              </div>
+            ` : ''}
+            ${proc.carryItems && proc.carryItems.length ? `
+              <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+                <div style="font-size:0.78rem;font-weight:800;color:var(--warn-text);margin-bottom:6px">檢查攜帶物品</div>
+                <div class="stack-sm">${renderCheckItems(proc.id, proc.carryItems, 'carry', true)}</div>
+              </div>
+            ` : ''}
+          </section>
+
+          ${specHtml}
+          ${stepsHtml}
+
+          <section class="card" style="border-color:var(--danger-border)">
+            <div class="section-head"><h3 class="section-title" style="color:var(--danger-text)">檢查後護理與監測</h3></div>
+            <ol class="num-list">
+              ${proc.postCare.map((item, i) => `<li class="num-item"><span class="num-badge rose">${i + 1}</span><span class="num-text">${renderRich(item)}</span></li>`).join('')}
+            </ol>
+          </section>
+
+          ${contraHtml}
+          ${notesHtml}
+
+          <section class="card" style="padding:0">
+            <button type="button" id="btn-toggle-purpose" class="purpose-toggle">
+              <span>檢查目的${proc.principle ? '與原理' : ''}</span>
+              <span style="color:var(--teal-text);font-size:0.78rem">${state.showPurpose ? '收合 ▲' : '展開 ▼'}</span>
+            </button>
+            ${state.showPurpose ? `
+              <div style="padding:12px 14px 14px;border-top:1px solid var(--border);font-size:0.9rem;line-height:1.6;color:var(--text-muted)">
+                ${proc.principle ? `<p style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:var(--surface-soft);font-size:0.84rem"><strong>原理：</strong>${esc(proc.principle)}</p>` : ''}
+                ${proc.purposes.map((p, i) => `<div style="margin-bottom:4px">${i + 1}. ${esc(p)}</div>`).join('')}
+              </div>
+            ` : ''}
+          </section>
+        </div>
+      `;
+    }
+
+    function renderMatrix() {
+      const list = PROCEDURES.filter((p) => matchesMatrix(p, state.matrixFilter));
+      const chips = MATRIX_FILTERS.map((f) =>
+        `<button type="button" class="cat-chip ${state.matrixFilter === f.id ? 'active' : ''}" data-mfilter="${f.id}">${esc(f.label)}</button>`
+      ).join('');
+
+      return `
+        <div class="stack">
+          <div class="card" style="background:var(--teal-soft);border-color:var(--teal-border)">
+            <div style="font-size:0.92rem;font-weight:800;color:var(--teal-text)">一表橫向速查（NPO · IV · 平躺砂袋 · 分機）</div>
+            <div style="margin-top:4px;font-size:0.78rem;color:var(--text-muted)">點選下方條件快速比對易混淆項目；點擊任一卡片即可開啟完整條文與備物清單。</div>
+          </div>
+
+          <div class="chip-row">${chips}</div>
+          <div class="meta-row">共 <strong style="color:var(--text)">${list.length}</strong> 項符合條件</div>
+
+          <div class="stack-sm">
+            ${list.map((proc) => `
+              <div class="card" style="cursor:pointer" data-open-proc="${esc(proc.id)}">
+                <div class="row-between" style="padding-bottom:8px;border-bottom:1px solid var(--border)">
+                  <div>
+                    <strong style="font-size:0.95rem">${esc(proc.nameZh)}</strong>
+                    ${proc.abbr ? `<span class="proc-abbr" style="margin-left:6px">${esc(proc.abbr)}</span>` : ''}
+                  </div>
+                  <span style="color:var(--text-soft);font-weight:700">›</span>
+                </div>
+                <dl class="matrix-grid">
+                  <div class="matrix-cell">
+                    <dt style="background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text)">NPO</dt>
+                    <dd>${proc.summary.npo.map((l) => `<div>• ${esc(l)}</div>`).join('')}</dd>
+                  </div>
+                  <div class="matrix-cell">
+                    <dt style="background:var(--danger-bg);border-color:var(--danger-border);color:var(--danger-text)">IV / 管路</dt>
+                    <dd>${proc.summary.ivLine.map((l) => `<div>• ${esc(l)}</div>`).join('')}</dd>
+                  </div>
+                  <div class="matrix-cell">
+                    <dt style="background:var(--teal-soft);border-color:var(--teal-border);color:var(--teal-text)">平躺 / 加壓 / 術後</dt>
+                    <dd>${proc.summary.postBedrest.map((l) => `<div>• ${esc(l)}</div>`).join('')}</dd>
+                  </div>
+                  <div class="matrix-cell">
+                    <dt style="background:var(--surface);border-color:var(--border-strong);color:var(--text-muted)">地點 / 分機</dt>
+                    <dd>${proc.summary.locationExt.map((l) => `<div>• ${esc(l)}</div>`).join('')}</dd>
+                  </div>
+                </dl>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz(title, pool, limit) {
+      const picked = shuffle(pool).slice(0, limit || pool.length);
+      if (!picked.length) return;
+      state.quizTitle = title;
+      state.quizQuestions = picked;
+      state.quizIdx = 0;
+      state.quizSelected = [];
+      state.quizSubmitted = false;
+      state.quizHistory = [];
+      state.quizStage = 'active';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function sameSel(a, b) {
+      if (a.length !== b.length) return false;
+      const sa = [...a].sort((x, y) => x - y);
+      const sb = [...b].sort((x, y) => x - y);
+      return sa.every((v, i) => v === sb[i]);
+    }
+
+    function renderQuiz() {
+      if (state.quizStage === 'lobby') {
+        const stats = state.prefs.quizStats;
+        const acc = stats.totalAnswered > 0 ? Math.round((stats.totalCorrect / stats.totalAnswered) * 100) + '%' : '—';
+        const wrongCount = state.prefs.wrongQuestionIds.length;
+
+        const topicCards = Object.keys(QUIZ_TOPICS).map((t) => {
+          const meta = QUIZ_TOPICS[t];
+          const cnt = QUIZ_BANK.filter((q) => q.topic === t).length;
+          return `
+            <button type="button" class="topic-btn" data-quiz-topic="${t}">
+              <div class="row-between">
+                <span class="pill pill-cat">${esc(meta.badge)}</span>
+                <span style="font-size:0.74rem;color:var(--text-soft);font-weight:700">${cnt} 題</span>
+              </div>
+              <div style="font-size:0.92rem;font-weight:800;margin-top:4px">${esc(meta.title)}</div>
+              <div style="font-size:0.78rem;color:var(--text-soft)">${esc(meta.subtitle)}</div>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="stack">
+            <section class="card">
+              <div class="row-between">
+                <div>
+                  <h2 style="margin:0;font-size:1rem;font-weight:800">N8 檢查常規自我測驗</h2>
+                  <p style="margin:2px 0 0;font-size:0.78rem;color:var(--text-soft)">題庫共 ${QUIZ_BANK.length} 題 · 全實務情境單選與多選</p>
+                </div>
+                ${stats.totalAnswered > 0 ? '<button type="button" id="btn-clear-stats" class="mini-reset">重置紀錄</button>' : ''}
+              </div>
+              <div class="stats-grid">
+                <div class="stat-box"><div class="stat-num">${stats.totalAnswered}</div><div class="stat-lbl">累計作答</div></div>
+                <div class="stat-box teal"><div class="stat-num">${acc}</div><div class="stat-lbl">正確率</div></div>
+                <div class="stat-box rose"><div class="stat-num">${wrongCount}</div><div class="stat-lbl">待複習錯題</div></div>
+              </div>
+            </section>
+
+            <div>
+              <div class="section-kicker" style="margin-bottom:8px">快速隨機測驗（2 分鐘刷題）</div>
+              <div class="grid-2">
+                <button type="button" class="primary-card-btn" data-quiz-rand="5">
+                  <div style="font-size:1rem;font-weight:900">隨機 5 題</div>
+                  <div style="font-size:0.76rem;opacity:0.88;margin-top:4px">交班空檔快速暖身</div>
+                </button>
+                <button type="button" class="secondary-card-btn" data-quiz-rand="10">
+                  <div style="font-size:1rem;font-weight:900;color:var(--teal-text)">隨機 10 題</div>
+                  <div style="font-size:0.76rem;color:var(--text-soft);margin-top:4px">全方位檢查常規抽測</div>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="section-kicker" style="margin-bottom:8px">高頻易忘專題挑戰</div>
+              <div class="grid-topics">${topicCards}</div>
+            </div>
+
+            <div>
+              <div class="section-kicker" style="margin-bottom:8px">錯題本複習</div>
+              <button type="button" id="btn-quiz-wrong" class="wrong-btn" ${wrongCount === 0 ? 'disabled' : ''}>
+                <div>
+                  <div style="font-size:0.92rem;font-weight:800">${wrongCount > 0 ? `重刷 ${wrongCount} 題曾答錯題目` : '目前沒有待複習的錯題'}</div>
+                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px">${wrongCount > 0 ? '答對後會自動移出錯題本，考前複習最有效率！' : '答錯的題目會自動記錄在本機，隨時回來重練。'}</div>
+                </div>
+                ${wrongCount > 0 ? '<strong style="color:var(--danger-text);font-size:1.1rem">→</strong>' : ''}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.quizStage === 'active') {
+        const q = state.quizQuestions[state.quizIdx];
+        const pct = Math.round(((state.quizIdx + (state.quizSubmitted ? 1 : 0)) / state.quizQuestions.length) * 100);
+        const isCorrect = state.quizSubmitted && sameSel(state.quizSelected, q.correctIndexes);
+        const linkedProc = PROCEDURES.find((p) => p.id === q.procedureId);
+
+        const optsHtml = q.options.map((opt, idx) => {
+          const picked = state.quizSelected.includes(idx);
+          const right = q.correctIndexes.includes(idx);
+          let cls = 'opt-btn';
+          if (!state.quizSubmitted && picked) cls += ' picked';
+          else if (state.quizSubmitted && right) cls += ' correct';
+          else if (state.quizSubmitted && picked && !right) cls += ' wrong';
+          const letter = String.fromCharCode(65 + idx);
+          return `
+            <div role="button" tabindex="0" class="${cls}" data-opt="${idx}" aria-disabled="${state.quizSubmitted}">
+              <span class="opt-letter">${letter}</span>
+              <span style="flex:1;min-width:0;word-break:break-word">${esc(opt)}</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="stack">
+            <div class="row-between meta-row">
+              <button type="button" id="btn-exit-quiz" style="border:none;background:transparent;font-weight:700;color:var(--text-soft);padding:0">← 結束測驗</button>
+              <strong style="color:var(--text)">${esc(state.quizTitle)} · 第 ${state.quizIdx + 1} / ${state.quizQuestions.length} 題</strong>
+            </div>
+
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+            <section class="card">
+              <div class="tags-row" style="margin-bottom:8px">
+                <span class="pill pill-cat">${esc(QUIZ_TOPICS[q.topic].badge)}</span>
+                <span class="pill ${q.type === 'multi' ? 'pill-warning' : 'pill-muted'}">${q.type === 'multi' ? '多選題（請選全部正確項）' : '單選題'}</span>
+              </div>
+              <h3 style="margin:0 0 14px;font-size:1rem;line-height:1.55">${esc(q.question)}</h3>
+
+              <div class="stack-sm">${optsHtml}</div>
+
+              ${!state.quizSubmitted ? `
+                <button type="button" id="btn-submit-q" class="btn-primary" style="margin-top:14px" ${state.quizSelected.length === 0 ? 'disabled' : ''}>確認送出答案</button>
+              ` : `
+                <div class="stack-sm" style="margin-top:14px">
+                  <div class="feedback-box ${isCorrect ? 'ok' : 'bad'}">
+                    <div style="font-weight:800;margin-bottom:4px">
+                      ${isCorrect ? '✓ 答對了！' : `✕ 答錯了（正解：${q.correctIndexes.map((i) => String.fromCharCode(65 + i)).join('、')}）`}
+                    </div>
+                    <div>${esc(q.explanation)}</div>
+                  </div>
+                  <div class="grid-2">
+                    ${linkedProc ? `<button type="button" class="btn-outline" data-open-proc="${esc(linkedProc.id)}">查看「${esc(linkedProc.nameZh)}」</button>` : '<div></div>'}
+                    <button type="button" id="btn-next-q" class="btn-primary">${state.quizIdx + 1 >= state.quizQuestions.length ? '查看本次成績 →' : '下一題 →'}</button>
+                  </div>
+                </div>
+              `}
+            </section>
+          </div>
+        `;
+      }
+
+      const rightTotal = state.quizHistory.filter((h) => h.isCorrect).length;
+      const total = state.quizHistory.length;
+      const pct = total ? Math.round((rightTotal / total) * 100) : 0;
+      const wrongInSession = state.quizHistory.filter((h) => !h.isCorrect).map((h) => h.question);
+
+      return `
+        <div class="stack">
+          <section class="card" style="text-align:center;padding:20px 16px;border-color:var(--teal-border)">
+            <div style="font-size:0.8rem;color:var(--text-soft);font-weight:700">${esc(state.quizTitle)} 完成</div>
+            <div style="margin:8px 0 4px;font-size:1.75rem;font-weight:900;color:var(--teal-text)">${rightTotal} / ${total} 題（${pct}%）</div>
+            <div style="font-size:0.84rem;color:var(--text-muted)">
+              ${pct === 100 ? '滿分過關！對 N8 檢查常規非常熟練！' : pct >= 70 ? '表現不錯！錯題已自動收進錯題本方便複習。' : '辛苦了！點下方對應檢查條文快速回顧一下吧。'}
+            </div>
+            <div class="grid-2" style="margin-top:16px">
+              <button type="button" id="btn-back-lobby" class="btn-outline">回測驗大廳</button>
+              ${wrongInSession.length > 0 ? `<button type="button" id="btn-retry-wrong" class="btn-rose">重練本次錯題 (${wrongInSession.length})</button>` : `<button type="button" data-quiz-rand="5" class="btn-primary" style="font-size:0.82rem;padding:10px">再刷 5 題</button>`}
+            </div>
+          </section>
+
+          <div class="section-kicker" style="margin:4px 0 0">本次作答回顧</div>
+          <div class="stack-sm">
+            ${state.quizHistory.map((h, i) => {
+              const proc = PROCEDURES.find((p) => p.id === h.question.procedureId);
+              return `
+                <div class="card">
+                  <div style="display:flex;gap:8px;align-items:flex-start">
+                    <span style="font-weight:900;color:${h.isCorrect ? 'var(--ok-text)' : 'var(--danger-text)'}">${h.isCorrect ? '✓' : '✕'}</span>
+                    <div style="flex:1;min-width:0">
+                      <div style="font-size:0.9rem;font-weight:700">${i + 1}. ${esc(h.question.question)}</div>
+                      <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;line-height:1.55">${esc(h.question.explanation)}</div>
+                      ${proc ? `<button type="button" style="border:none;background:transparent;padding:6px 0 0;color:var(--teal-text);font-size:0.8rem;font-weight:800" data-open-proc="${esc(proc.id)}">↗ 查看「${esc(proc.nameZh)}」完整常規</button>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindLookupResultsEvents(container) {
+      const resetSearch = container.querySelector('#btn-reset-search');
+      if (resetSearch) {
+        resetSearch.addEventListener('click', () => {
+          state.query = '';
+          state.category = 'all';
+          render();
+        });
+      }
+      const clearAllBtn = container.querySelector('#btn-clear-all-check');
+      if (clearAllBtn) {
+        clearAllBtn.addEventListener('click', () => clearAllChecklists());
+      }
+      container.querySelectorAll('[data-hot]').forEach((el) => {
+        el.addEventListener('click', () => { state.query = el.dataset.hot; render(); });
+      });
+      container.querySelectorAll('[data-cat]').forEach((el) => {
+        el.addEventListener('click', () => { state.category = el.dataset.cat; render(); });
+      });
+      container.querySelectorAll('[data-pin]').forEach((el) => {
+        el.addEventListener('click', (e) => { e.stopPropagation(); togglePin(el.dataset.pin); });
+      });
+      container.querySelectorAll('[data-open-proc]').forEach((el) => {
+        el.addEventListener('click', () => openProcedure(el.dataset.openProc));
+      });
+    }
+
+    function bindEvents() {
+      const main = document.getElementById('app-main');
+
+      const searchEl = document.getElementById('search-input');
+      if (searchEl) {
+        let composing = false;
+        const updateResultsOnly = () => {
+          state.query = searchEl.value;
+          const clearBtn = document.getElementById('btn-clear-q');
+          if (clearBtn) clearBtn.style.display = state.query ? 'inline-flex' : 'none';
+          const area = document.getElementById('lookup-results-area');
+          if (area) {
+            area.innerHTML = renderLookupResultsHtml();
+            bindLookupResultsEvents(area);
+          }
+        };
+        searchEl.addEventListener('compositionstart', () => { composing = true; });
+        searchEl.addEventListener('compositionend', () => { composing = false; updateResultsOnly(); });
+        searchEl.addEventListener('input', () => { if (!composing) updateResultsOnly(); });
+      }
+
+      const clearQ = document.getElementById('btn-clear-q');
+      if (clearQ) clearQ.addEventListener('click', () => { state.query = ''; render(); });
+
+      const lookupArea = document.getElementById('lookup-results-area');
+      if (lookupArea) {
+        bindLookupResultsEvents(lookupArea);
+      } else {
+        main.querySelectorAll('[data-pin]').forEach((el) => {
+          el.addEventListener('click', (e) => { e.stopPropagation(); togglePin(el.dataset.pin); });
+        });
+        main.querySelectorAll('[data-open-proc]').forEach((el) => {
+          el.addEventListener('click', () => openProcedure(el.dataset.openProc));
+        });
+      }
+
+      const backBtn = document.getElementById('btn-back');
+      if (backBtn) backBtn.addEventListener('click', () => { state.selectedProcId = null; render(); });
+
+      main.querySelectorAll('[data-peg]').forEach((el) => {
+        el.addEventListener('click', () => { state.pegMode = el.dataset.peg; render(); });
+      });
+
+      main.querySelectorAll('[data-check]').forEach((el) => {
+        const handler = () => toggleCheckItem(state.selectedProcId, el.dataset.check);
+        el.addEventListener('click', handler);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); }
+        });
+      });
+
+      const resetCheck = document.getElementById('btn-reset-check');
+      if (resetCheck) resetCheck.addEventListener('click', () => clearProcChecklist(state.selectedProcId));
+
+      const togglePurpose = document.getElementById('btn-toggle-purpose');
+      if (togglePurpose) togglePurpose.addEventListener('click', () => { state.showPurpose = !state.showPurpose; render(); });
+
+      main.querySelectorAll('[data-mfilter]').forEach((el) => {
+        el.addEventListener('click', () => { state.matrixFilter = el.dataset.mfilter; render(); });
+      });
+
+      const clearStats = document.getElementById('btn-clear-stats');
+      if (clearStats) {
+        clearStats.addEventListener('click', () => {
+          state.prefs.wrongQuestionIds = [];
+          state.prefs.quizStats = { totalAnswered: 0, totalCorrect: 0 };
+          savePrefs();
+          render();
+        });
+      }
+
+      main.querySelectorAll('[data-quiz-rand]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const n = Number(el.dataset.quizRand);
+          startQuiz(n === 5 ? '快速隨機 5 題' : '綜合隨機 10 題', QUIZ_BANK, n);
+        });
+      });
+
+      main.querySelectorAll('[data-quiz-topic]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const t = el.dataset.quizTopic;
+          startQuiz(`專題：${QUIZ_TOPICS[t].title}`, QUIZ_BANK.filter((q) => q.topic === t));
+        });
+      });
+
+      const wrongBtn = document.getElementById('btn-quiz-wrong');
+      if (wrongBtn) {
+        wrongBtn.addEventListener('click', () => {
+          const pool = QUIZ_BANK.filter((q) => state.prefs.wrongQuestionIds.includes(q.id));
+          startQuiz('錯題複習模式', pool);
+        });
+      }
+
+      const exitQuiz = document.getElementById('btn-exit-quiz');
+      if (exitQuiz) exitQuiz.addEventListener('click', () => { state.quizStage = 'lobby'; render(); });
+
+      main.querySelectorAll('[data-opt]').forEach((el) => {
+        const pick = () => {
+          if (state.quizSubmitted) return;
+          const idx = Number(el.dataset.opt);
+          const q = state.quizQuestions[state.quizIdx];
+          if (q.type === 'single') state.quizSelected = [idx];
+          else {
+            const p = state.quizSelected.indexOf(idx);
+            if (p >= 0) state.quizSelected.splice(p, 1);
+            else state.quizSelected.push(idx);
+          }
+          render();
+        };
+        el.addEventListener('click', pick);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+        });
+      });
+
+      const submitQ = document.getElementById('btn-submit-q');
+      if (submitQ) {
+        submitQ.addEventListener('click', () => {
+          if (!state.quizSelected.length || state.quizSubmitted) return;
+          const q = state.quizQuestions[state.quizIdx];
+          const ok = sameSel(state.quizSelected, q.correctIndexes);
+          state.quizSubmitted = true;
+          state.quizHistory.push({ question: q, selectedIndexes: [...state.quizSelected], isCorrect: ok });
+
+          state.prefs.quizStats.totalAnswered += 1;
+          if (ok) {
+            state.prefs.quizStats.totalCorrect += 1;
+            state.prefs.wrongQuestionIds = state.prefs.wrongQuestionIds.filter((id) => id !== q.id);
+          } else if (!state.prefs.wrongQuestionIds.includes(q.id)) {
+            state.prefs.wrongQuestionIds.push(q.id);
+          }
+          savePrefs();
+          render();
+        });
+      }
+
+      const nextQ = document.getElementById('btn-next-q');
+      if (nextQ) {
+        nextQ.addEventListener('click', () => {
+          if (state.quizIdx + 1 >= state.quizQuestions.length) {
+            state.quizStage = 'result';
+          } else {
+            state.quizIdx += 1;
+            state.quizSelected = [];
+            state.quizSubmitted = false;
+          }
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      const backLobby = document.getElementById('btn-back-lobby');
+      if (backLobby) backLobby.addEventListener('click', () => { state.quizStage = 'lobby'; render(); });
+
+      const retryWrong = document.getElementById('btn-retry-wrong');
+      if (retryWrong) {
+        retryWrong.addEventListener('click', () => {
+          const pool = state.quizHistory.filter((h) => !h.isCorrect).map((h) => h.question);
+          startQuiz('重練本次錯題', pool);
+        });
+      }
+    }
+
+    function render() {
+      applyHeaderPrefs();
+      const main = document.getElementById('app-main');
+      if (state.selectedProcId) {
+        const proc = PROCEDURES.find((p) => p.id === state.selectedProcId);
+        main.innerHTML = proc ? renderDetail(proc) : renderLookup();
+      } else if (state.tab === 'lookup') {
+        main.innerHTML = renderLookup();
+      } else if (state.tab === 'matrix') {
+        main.innerHTML = renderMatrix();
+      } else {
+        main.innerHTML = renderQuiz();
+      }
+      bindEvents();
+    }
+
+    document.getElementById('btn-font').addEventListener('click', () => {
+      state.prefs.fontSize = state.prefs.fontSize === 'large' ? 'normal' : 'large';
+      savePrefs();
+      applyHeaderPrefs();
+    });
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      state.prefs.darkMode = !state.prefs.darkMode;
+      savePrefs();
+      applyHeaderPrefs();
+    });
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedProcId = null;
+        state.tab = btn.dataset.tab;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    render();
+  </script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}</script>
+</body>
+</html>

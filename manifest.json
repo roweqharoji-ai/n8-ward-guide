@@ -1,0 +1,26 @@
+{
+  "name": "核醫八樓病房簡易工作指引",
+  "short_name": "核醫八樓指引",
+  "description": "中山附醫 N8 核醫八樓病房 31 項常見檢查護理常規速查、備物核對與自我測驗（純離線）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0f766e",
+  "background_color": "#f8fafc",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
