@@ -378,6 +378,24 @@
       transition: border-color 0.15s;
     }
     .proc-card:hover { border-color: var(--teal); }
+    @keyframes procReturnFlash {
+      0% {
+        border-color: var(--teal);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 32%, transparent);
+        background: var(--teal-soft);
+      }
+      70% {
+        border-color: var(--teal);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 18%, transparent);
+        background: var(--teal-soft);
+      }
+      100% {
+        box-shadow: var(--shadow);
+      }
+    }
+    .proc-return-highlight {
+      animation: procReturnFlash 1.2s ease-out;
+    }
     .proc-card-body {
       flex: 1;
       min-width: 0;
@@ -3389,6 +3407,9 @@
       prefs: loadPrefs(),
       tab: 'lookup',
       selectedProcId: null,
+      lastOpenedProcId: null,
+      returnScrollY: 0,
+      pushedDetailHistory: false,
       query: '',
       category: 'all',
       pegMode: 'initial',
@@ -3499,12 +3520,69 @@
       render();
     }
 
-    function openProcedure(id) {
+    if ('scrollRestoration' in history) {
+      try { history.scrollRestoration = 'manual'; } catch {}
+    }
+
+    function openProcedure(id, fromHistory) {
+      if (!state.selectedProcId) {
+        state.returnScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      }
+      state.lastOpenedProcId = id;
       state.selectedProcId = id;
       state.pegMode = 'initial';
       state.showPurpose = false;
+      if (!fromHistory && !state.pushedDetailHistory) {
+        try {
+          history.pushState({ n8Detail: true, procId: id }, '');
+          state.pushedDetailHistory = true;
+        } catch {}
+      }
       render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function scrollBackToProcedure(targetId, fallbackY) {
+      requestAnimationFrame(() => {
+        const main = document.getElementById('app-main');
+        let card = null;
+        if (main && targetId) {
+          card = Array.from(main.querySelectorAll('[data-proc-card]')).find(
+            (el) => el.dataset.procCard === targetId
+          );
+        }
+        if (card) {
+          const header = document.querySelector('.app-header');
+          const nav = document.querySelector('.bottom-nav');
+          const headerH = header ? header.getBoundingClientRect().height : 0;
+          const navH = nav ? nav.getBoundingClientRect().height : 0;
+          const visibleH = Math.max(200, window.innerHeight - headerH - navH);
+          const rect = card.getBoundingClientRect();
+          const cardTop = rect.top + (window.scrollY || document.documentElement.scrollTop || 0);
+          const targetY = rect.height < visibleH * 0.7
+            ? cardTop - headerH - (visibleH - rect.height) / 2
+            : cardTop - headerH - 12;
+          window.scrollTo({ top: Math.max(0, Math.round(targetY)), behavior: 'auto' });
+          card.classList.remove('proc-return-highlight');
+          void card.offsetWidth;
+          card.classList.add('proc-return-highlight');
+        } else {
+          window.scrollTo({ top: Math.max(0, Math.round(fallbackY || 0)), behavior: 'auto' });
+        }
+      });
+    }
+
+    function closeProcedure(fromPopState) {
+      const targetId = state.selectedProcId || state.lastOpenedProcId;
+      const fallbackY = state.returnScrollY || 0;
+      const hadHistory = state.pushedDetailHistory;
+      state.selectedProcId = null;
+      state.pushedDetailHistory = false;
+      render();
+      scrollBackToProcedure(targetId, fallbackY);
+      if (!fromPopState && hadHistory) {
+        try { history.back(); } catch {}
+      }
     }
 
     function searchProcedures() {
@@ -3591,7 +3669,7 @@
             const done = countDone(proc.id);
             const total = totalCheckable(proc);
             return `
-              <article class="proc-card">
+              <article class="proc-card" data-proc-card="${esc(proc.id)}">
                 <div class="proc-card-body" data-open-proc="${esc(proc.id)}">
                   <h2 class="proc-title">${esc(proc.nameZh)}</h2>
                   ${done > 0 ? `<span class="progress-pill">備物中 ${done}/${total}</span>` : ''}
@@ -3860,7 +3938,7 @@
 
           <div class="stack-sm">
             ${list.map((proc) => `
-              <div class="card" style="cursor:pointer" data-open-proc="${esc(proc.id)}">
+              <div class="card" style="cursor:pointer" data-proc-card="${esc(proc.id)}" data-open-proc="${esc(proc.id)}">
                 <div class="row-between" style="padding-bottom:8px;border-bottom:1px solid var(--border)">
                   <div>
                     <strong style="font-size:0.95rem">${esc(proc.nameZh)}</strong>
@@ -4160,7 +4238,7 @@
       }
 
       const backBtn = document.getElementById('btn-back');
-      if (backBtn) backBtn.addEventListener('click', () => { state.selectedProcId = null; render(); });
+      if (backBtn) backBtn.addEventListener('click', () => closeProcedure(false));
 
       main.querySelectorAll('[data-peg]').forEach((el) => {
         el.addEventListener('click', () => { state.pegMode = el.dataset.peg; render(); });
@@ -4314,11 +4392,24 @@
     });
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (state.pushedDetailHistory) {
+          state.pushedDetailHistory = false;
+          try { history.replaceState(null, ''); } catch {}
+        }
         state.selectedProcId = null;
         state.tab = btn.dataset.tab;
         render();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
       });
+    });
+
+    window.addEventListener('popstate', (e) => {
+      if (state.selectedProcId && !(e.state && e.state.n8Detail)) {
+        closeProcedure(true);
+      } else if (!state.selectedProcId && e.state && e.state.n8Detail && e.state.procId) {
+        state.pushedDetailHistory = true;
+        openProcedure(e.state.procId, true);
+      }
     });
 
     render();
