@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="核醫八樓指引" />
   <meta name="robots" content="noindex, nofollow" />
   <title>核醫八樓病房簡易工作指引</title>
@@ -968,6 +969,251 @@
       font-weight: 800;
       color: var(--text-muted);
     }
+
+    /* PWA 加入主畫面按鈕、提示條與導引視窗 */
+    [hidden] { display: none !important; }
+    .icon-btn.install-btn {
+      border-color: var(--teal-border);
+      background: var(--teal-soft);
+      color: var(--teal-text);
+      padding: 0 9px;
+      gap: 4px;
+    }
+    .icon-btn.install-btn:hover {
+      border-color: var(--teal);
+    }
+    .install-btn-label {
+      display: none;
+    }
+    @media (min-width: 430px) {
+      .install-btn-label { display: inline; }
+    }
+
+    .install-banner-wrap {
+      max-width: 680px;
+      margin: 10px auto 0;
+      padding: 0 16px;
+    }
+    .install-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      box-shadow: var(--shadow);
+    }
+    .install-banner-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      border: 1px solid var(--teal-border);
+      background: var(--surface);
+    }
+    .install-banner-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .install-banner-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .install-banner-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+    .install-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .install-banner-cta {
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .install-banner-cta:hover { background: var(--teal-hover); }
+    .install-banner-close {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .install-banner-close:hover {
+      background: color-mix(in srgb, var(--border) 60%, transparent);
+      color: var(--text);
+    }
+
+    .install-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    @media (min-width: 520px) {
+      .install-modal-backdrop { align-items: center; }
+    }
+    .install-modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .install-modal-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .install-modal-appicon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .install-modal-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .install-modal-sub {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+    .install-modal-x {
+      margin-left: auto;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .install-callout {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      margin-bottom: 12px;
+      border: 1px solid var(--teal-border);
+      background: var(--teal-soft);
+      color: var(--text);
+    }
+    .install-callout.warn {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .install-steps {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+    .install-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .install-inline-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: -3px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--teal-text);
+      margin: 0 2px;
+    }
+    .install-modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .install-modal-actions > button {
+      flex: 1;
+    }
+    .install-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(76px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 70;
+      max-width: calc(100vw - 32px);
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);
+      text-align: center;
+    }
+    html.dark .install-toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
   </style>
 </head>
 <body>
@@ -984,11 +1230,31 @@
         </p>
       </div>
       <div class="header-actions">
+        <button type="button" id="btn-install" class="icon-btn install-btn" title="將本指引加入主畫面" aria-label="加入主畫面" hidden>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
+          <span class="install-btn-label">加入主頁</span>
+        </button>
         <button type="button" id="btn-font" class="icon-btn" title="切換標準／大字體">標準</button>
         <button type="button" id="btn-theme" class="icon-btn square" title="切換日間／夜班護眼深色模式" aria-label="切換日夜模式"></button>
       </div>
     </div>
   </header>
+
+  <div id="install-banner-wrap" class="install-banner-wrap" hidden>
+    <div class="install-banner" role="region" aria-label="加入主畫面提示">
+      <img src="./icon-192.png" alt="" class="install-banner-icon" width="36" height="36" />
+      <div class="install-banner-text">
+        <div class="install-banner-title">加入手機主畫面</div>
+        <div class="install-banner-sub" id="install-banner-sub">離線秒開、免找網址，像 App 一樣使用</div>
+      </div>
+      <div class="install-banner-actions">
+        <button type="button" id="btn-banner-install" class="install-banner-cta">加入主頁</button>
+        <button type="button" id="btn-banner-close" class="install-banner-close" title="暫時隱藏此提示" aria-label="關閉提示">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <main id="app-main" class="main"></main>
 
@@ -4056,6 +4322,287 @@
     });
 
     render();
+  </script>
+  <div id="install-modal-backdrop" class="install-modal-backdrop" hidden>
+    <div class="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+      <div class="install-modal-head">
+        <img src="./icon-192.png" alt="" class="install-modal-appicon" width="44" height="44" />
+        <div style="min-width:0">
+          <h2 id="install-modal-title" class="install-modal-title">加入主畫面</h2>
+          <p class="install-modal-sub">核醫八樓病房簡易工作指引 · 離線秒開</p>
+        </div>
+        <button type="button" id="btn-install-modal-close" class="install-modal-x" aria-label="關閉">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="install-modal-body"></div>
+      <div class="install-modal-actions" id="install-modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="install-toast" class="install-toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (function () {
+      const BANNER_DISMISSED_KEY = 'n8_install_banner_dismissed_v1';
+      const btnHeader = document.getElementById('btn-install');
+      const bannerWrap = document.getElementById('install-banner-wrap');
+      const bannerSub = document.getElementById('install-banner-sub');
+      const btnBannerInstall = document.getElementById('btn-banner-install');
+      const btnBannerClose = document.getElementById('btn-banner-close');
+      const modalBackdrop = document.getElementById('install-modal-backdrop');
+      const modalBody = document.getElementById('install-modal-body');
+      const modalActions = document.getElementById('install-modal-actions');
+      const btnModalClose = document.getElementById('btn-install-modal-close');
+      const toastEl = document.getElementById('install-toast');
+
+      let deferredPrompt = null;
+      let toastTimer = null;
+
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      const isLine = /\bLine\//i.test(ua);
+      const isInApp = isLine || /FBAN|FBAV|Instagram|MicroMessenger|WeChat|Threads/i.test(ua);
+      const isIOSChrome = isIOS && /CriOS/i.test(ua);
+      const isIOSSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+      const isMacSafari = !isIOS && /Macintosh/i.test(ua) && /Safari/i.test(ua) && !/Chrome|Chromium|Edg/i.test(ua);
+
+      function isStandalone() {
+        return (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches ||
+          window.navigator.standalone === true ||
+          document.referrer.includes('android-app://')
+        );
+      }
+
+      function isBannerDismissed() {
+        try { return localStorage.getItem(BANNER_DISMISSED_KEY) === '1'; } catch { return false; }
+      }
+
+      function setBannerDismissed() {
+        try { localStorage.setItem(BANNER_DISMISSED_KEY, '1'); } catch {}
+      }
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3200);
+      }
+
+      function copyCurrentUrl() {
+        const url = window.location.href;
+        const done = () => showToast('已複製網址！請貼到 Safari 或 Chrome 開啟');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+        } else {
+          fallbackCopy(url, done);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          onSuccess();
+        } catch {
+          showToast('請手動複製上方網址列');
+        }
+      }
+
+      function updateInstallUI() {
+        if (isStandalone()) {
+          btnHeader.hidden = true;
+          bannerWrap.hidden = true;
+          return;
+        }
+        btnHeader.hidden = false;
+        bannerWrap.hidden = isBannerDismissed();
+        if (deferredPrompt) {
+          btnBannerInstall.textContent = '一鍵加入';
+          bannerSub.textContent = '支援一鍵安裝到主畫面，離線也能秒開';
+        } else if (isInApp) {
+          btnBannerInstall.textContent = '查看方式';
+          bannerSub.textContent = '改用 Safari / Chrome 開啟即可加入主畫面';
+        } else {
+          btnBannerInstall.textContent = '加入主頁';
+          bannerSub.textContent = '離線秒開、免找網址，像 App 一樣使用';
+        }
+      }
+
+      function closeModal() {
+        modalBackdrop.hidden = true;
+      }
+
+      const shareSvg = '<span class="install-inline-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></span>';
+      const plusSvg = '<span class="install-inline-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>';
+      const menuSvg = '<span class="install-inline-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></span>';
+
+      function openGuideModal() {
+        let bodyHtml = '';
+        let showCopyBtn = false;
+
+        if (isInApp) {
+          showCopyBtn = true;
+          const appName = isLine ? 'LINE 內建瀏覽器' : 'App 內建瀏覽器';
+          const browserTarget = isIOS ? 'Safari' : 'Chrome';
+          bodyHtml = `
+            <div class="install-callout warn">
+              偵測到您目前正在使用 <strong>${appName}</strong>，內建瀏覽器無法直接加入主畫面。
+            </div>
+            <ol class="install-steps">
+              <li class="install-step">
+                <span class="install-step-num">1</span>
+                <div>點選畫面右下角（或右上角）的選單圖示，選擇 <strong>「以預設瀏覽器開啟」</strong> 或 <strong>「在 ${browserTarget} 中開啟」</strong>（也可直接點下方複製網址）。</div>
+              </li>
+              <li class="install-step">
+                <span class="install-step-num">2</span>
+                <div>用 ${browserTarget} 開啟後，再點選上方 <strong>「加入主頁」</strong> 按鈕即可完成安裝。</div>
+              </li>
+            </ol>`;
+        } else if (isIOS) {
+          const sharePos = isIOSChrome ? '網址列右側' : '下方（或右上角）工具列';
+          bodyHtml = `
+            <div class="install-callout">
+              iPhone / iPad 系統限制網頁無法自動跳出安裝視窗，只需 <strong>2 個步驟</strong> 即可建立桌面捷徑（支援純離線開啟）：
+            </div>
+            <ol class="install-steps">
+              <li class="install-step">
+                <span class="install-step-num">1</span>
+                <div>點選${sharePos}的 <strong>「分享」</strong> 圖示 ${shareSvg}。</div>
+              </li>
+              <li class="install-step">
+                <span class="install-step-num">2</span>
+                <div>往下滑點選 <strong>「加入主畫面」</strong> ${plusSvg}，再按右上角 <strong>「新增」</strong> 即完成。</div>
+              </li>
+            </ol>`;
+          if (!isIOSSafari && !isIOSChrome) {
+            showCopyBtn = true;
+            bodyHtml += `<div class="install-callout warn">若目前瀏覽器找不到「加入主畫面」，請複製網址改用 <strong>Safari</strong> 開啟。</div>`;
+          }
+        } else if (isAndroid) {
+          bodyHtml = `
+            <div class="install-callout">
+              若瀏覽器尚未彈出自動安裝視窗，可透過瀏覽器選單直接加入主畫面：
+            </div>
+            <ol class="install-steps">
+              <li class="install-step">
+                <span class="install-step-num">1</span>
+                <div>點選瀏覽器右上角的 <strong>「更多」</strong> 選單 ${menuSvg}。</div>
+              </li>
+              <li class="install-step">
+                <span class="install-step-num">2</span>
+                <div>選擇 <strong>「新增至主畫面」</strong> 或 <strong>「安裝應用程式」</strong>，再點選 <strong>「安裝」</strong> 即可。</div>
+              </li>
+            </ol>`;
+        } else if (isMacSafari) {
+          bodyHtml = `
+            <ol class="install-steps">
+              <li class="install-step">
+                <span class="install-step-num">1</span>
+                <div>點選 Safari 網址列右側的 <strong>「分享」</strong> 圖示 ${shareSvg}（或上方選單列「檔案」）。</div>
+              </li>
+              <li class="install-step">
+                <span class="install-step-num">2</span>
+                <div>選擇 <strong>「加入 Dock」</strong>，即可像獨立 App 一樣快速開啟。</div>
+              </li>
+            </ol>`;
+        } else {
+          bodyHtml = `
+            <div class="install-callout">
+              在電腦版 Chrome / Edge 中可將本指引安裝為桌面應用程式：
+            </div>
+            <ol class="install-steps">
+              <li class="install-step">
+                <span class="install-step-num">1</span>
+                <div>點選網址列右側的 <strong>「安裝」</strong> 圖示，或右上角選單 ${menuSvg}。</div>
+              </li>
+              <li class="install-step">
+                <span class="install-step-num">2</span>
+                <div>選擇 <strong>「投放、儲存和分享 → 安裝頁面成為應用程式」</strong>（Edge 為「應用程式 → 將此網站安裝為應用程式」）。</div>
+              </li>
+            </ol>`;
+        }
+
+        modalBody.innerHTML = bodyHtml;
+        modalActions.innerHTML = showCopyBtn
+          ? '<button type="button" id="btn-copy-url" class="btn-outline">複製網址</button><button type="button" id="btn-modal-ok" class="btn-primary">我知道了</button>'
+          : '<button type="button" id="btn-modal-ok" class="btn-primary">我知道了</button>';
+
+        const copyBtn = document.getElementById('btn-copy-url');
+        if (copyBtn) copyBtn.addEventListener('click', copyCurrentUrl);
+        document.getElementById('btn-modal-ok').addEventListener('click', closeModal);
+        modalBackdrop.hidden = false;
+      }
+
+      async function handleInstallClick() {
+        if (deferredPrompt) {
+          const promptEvent = deferredPrompt;
+          deferredPrompt = null;
+          try {
+            await promptEvent.prompt();
+            const choice = await promptEvent.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              btnHeader.hidden = true;
+              bannerWrap.hidden = true;
+              showToast('正在加入主畫面…');
+            } else {
+              updateInstallUI();
+            }
+          } catch {
+            updateInstallUI();
+            openGuideModal();
+          }
+          return;
+        }
+        openGuideModal();
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        updateInstallUI();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        closeModal();
+        btnHeader.hidden = true;
+        bannerWrap.hidden = true;
+        showToast('已成功加入主畫面！之後可直接從桌面開啟');
+      });
+
+      const standaloneMQ = window.matchMedia('(display-mode: standalone)');
+      if (standaloneMQ.addEventListener) {
+        standaloneMQ.addEventListener('change', updateInstallUI);
+      }
+
+      btnHeader.addEventListener('click', handleInstallClick);
+      btnBannerInstall.addEventListener('click', handleInstallClick);
+      btnBannerClose.addEventListener('click', () => {
+        setBannerDismissed();
+        bannerWrap.hidden = true;
+      });
+      btnModalClose.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modalBackdrop.hidden) closeModal();
+      });
+
+      updateInstallUI();
+    })();
   </script>
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}</script>
 </body>
