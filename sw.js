@@ -1,4 +1,4 @@
-const CACHE_NAME = 'n8-ward-guide-v1';
+const CACHE_NAME = 'n8-ward-guide-v3';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
